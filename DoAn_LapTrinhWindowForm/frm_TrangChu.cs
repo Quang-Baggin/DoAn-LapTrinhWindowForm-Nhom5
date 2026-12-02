@@ -1,8 +1,8 @@
 namespace DoAn_LapTrinhWindowForm
 {
-    public partial class Form1 : Form
+    public partial class frm_TrangChu : Form
     {
-        public Form1()
+        public frm_TrangChu()
         {
             InitializeComponent();
             pnlSidebar.BackColor = Color.FromArgb(23, 32, 51);

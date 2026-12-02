@@ -1,6 +1,6 @@
 ﻿namespace DoAn_LapTrinhWindowForm
 {
-    partial class Form1
+    partial class frm_TrangChu
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_TrangChu));
             pnlSidebar = new Panel();
             btnBC = new Button();
             btnFood = new Button();
@@ -39,15 +39,15 @@
             label1 = new Label();
             pnlRight = new Panel();
             pnlContent = new Panel();
+            label5 = new Label();
+            label4 = new Label();
+            label3 = new Label();
             pictureBox3 = new PictureBox();
             pictureBox2 = new PictureBox();
             pictureBox1 = new PictureBox();
             pnlHeader = new Panel();
             lblDate = new Label();
             label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label5 = new Label();
             pnlSidebar.SuspendLayout();
             pnlRight.SuspendLayout();
             pnlContent.SuspendLayout();
@@ -164,6 +164,36 @@
             pnlContent.Size = new Size(918, 572);
             pnlContent.TabIndex = 1;
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(569, 296);
+            label5.Name = "label5";
+            label5.Size = new Size(316, 29);
+            label5.TabIndex = 4;
+            label5.Text = "DỊCH VỤ CHUYÊN NGHIỆP";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(312, 179);
+            label4.Name = "label4";
+            label4.Size = new Size(286, 29);
+            label4.TabIndex = 4;
+            label4.Text = "KHÔNG GIAN HIỆN ĐẠI";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(75, 87);
+            label3.Name = "label3";
+            label3.Size = new Size(261, 29);
+            label3.TabIndex = 3;
+            label3.Text = "CẤU HÌNH MẠNH MẼ";
+            // 
             // pictureBox3
             // 
             pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
@@ -226,37 +256,7 @@
             label2.TabIndex = 0;
             label2.Text = "Hello Manager!";
             // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(75, 87);
-            label3.Name = "label3";
-            label3.Size = new Size(261, 29);
-            label3.TabIndex = 3;
-            label3.Text = "CẤU HÌNH MẠNH MẼ";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(312, 179);
-            label4.Name = "label4";
-            label4.Size = new Size(286, 29);
-            label4.TabIndex = 4;
-            label4.Text = "KHÔNG GIAN HIỆN ĐẠI";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(569, 296);
-            label5.Name = "label5";
-            label5.Size = new Size(316, 29);
-            label5.TabIndex = 4;
-            label5.Text = "DỊCH VỤ CHUYÊN NGHIỆP";
-            // 
-            // Form1
+            // frm_TrangChu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -265,7 +265,7 @@
             Controls.Add(pnlRight);
             Controls.Add(pnlSidebar);
             MinimumSize = new Size(1100, 700);
-            Name = "Form1";
+            Name = "frm_TrangChu";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "NET MANAGER";
             pnlSidebar.ResumeLayout(false);
