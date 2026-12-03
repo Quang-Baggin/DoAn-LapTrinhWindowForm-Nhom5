@@ -108,6 +108,7 @@
             btnKH.TabIndex = 2;
             btnKH.Text = "Quản lý khách hàng";
             btnKH.UseVisualStyleBackColor = true;
+            btnKH.Click += btnKH_Click;
             // 
             // btnMap
             // 

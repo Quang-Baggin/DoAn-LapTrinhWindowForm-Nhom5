@@ -11,23 +11,20 @@ namespace DoAn_LapTrinhWindowForm
             lblDate.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy");
         }
         // Mở form con, không mở trùng nếu form đó đã mở
-        private void MoFormCon<T>() where T : Form, new()
+        private void MoFormCon(Form f) 
         {
-            foreach (Form form in MdiChildren)
-            {
-                if (form is T)
-                {
-                    form.Activate();
-                    return;
-                }
-            }
+            f.TopLevel = false;
+            f.FormBorderStyle = FormBorderStyle.None;
+            f.Dock = DockStyle.Fill;
+            
+            pnlContent.Controls.Add(f);
+            f.Show();
+            f.BringToFront();
+        }
 
-            var formMoi = new T
-            {
-                MdiParent = this
-            };
-
-            formMoi.Show(); // Form MDI con dùng Show(), không dùng ShowDialog()
+        private void btnKH_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frm_KhachHang());
         }
     }
 }
