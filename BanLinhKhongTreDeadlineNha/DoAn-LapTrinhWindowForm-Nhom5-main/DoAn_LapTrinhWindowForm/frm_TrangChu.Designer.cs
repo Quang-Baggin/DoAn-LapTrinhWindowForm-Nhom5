@@ -1,0 +1,307 @@
+﻿namespace DoAn_LapTrinhWindowForm
+{
+    partial class frm_TrangChu
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_TrangChu));
+            pnlSidebar = new Panel();
+            btnBC = new Button();
+            btnFood = new Button();
+            btnPhien = new Button();
+            btnKH = new Button();
+            btnMap = new Button();
+            btnMain = new Button();
+            label1 = new Label();
+            pnlRight = new Panel();
+            pnlContent = new Panel();
+            label5 = new Label();
+            label4 = new Label();
+            label3 = new Label();
+            pictureBox3 = new PictureBox();
+            pictureBox2 = new PictureBox();
+            pictureBox1 = new PictureBox();
+            pnlHeader = new Panel();
+            lblDate = new Label();
+            label2 = new Label();
+            pnlSidebar.SuspendLayout();
+            pnlRight.SuspendLayout();
+            pnlContent.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            pnlHeader.SuspendLayout();
+            SuspendLayout();
+            // 
+            // pnlSidebar
+            // 
+            pnlSidebar.BackColor = Color.DimGray;
+            pnlSidebar.Controls.Add(btnBC);
+            pnlSidebar.Controls.Add(btnFood);
+            pnlSidebar.Controls.Add(btnPhien);
+            pnlSidebar.Controls.Add(btnKH);
+            pnlSidebar.Controls.Add(btnMap);
+            pnlSidebar.Controls.Add(btnMain);
+            pnlSidebar.Controls.Add(label1);
+            pnlSidebar.Dock = DockStyle.Left;
+            pnlSidebar.Location = new Point(0, 0);
+            pnlSidebar.Name = "pnlSidebar";
+            pnlSidebar.Size = new Size(230, 661);
+            pnlSidebar.TabIndex = 0;
+            // 
+            // btnBC
+            // 
+            btnBC.Location = new Point(38, 570);
+            btnBC.Name = "btnBC";
+            btnBC.Size = new Size(144, 41);
+            btnBC.TabIndex = 5;
+            btnBC.Text = "Báo cáo và thống kê";
+            btnBC.UseVisualStyleBackColor = true;
+            // 
+            // btnFood
+            // 
+            btnFood.Location = new Point(38, 476);
+            btnFood.Name = "btnFood";
+            btnFood.Size = new Size(144, 41);
+            btnFood.TabIndex = 4;
+            btnFood.Text = "Quản lý đồ ăn";
+            btnFood.UseVisualStyleBackColor = true;
+            // 
+            // btnPhien
+            // 
+            btnPhien.Location = new Point(38, 385);
+            btnPhien.Name = "btnPhien";
+            btnPhien.Size = new Size(144, 41);
+            btnPhien.TabIndex = 3;
+            btnPhien.Text = "Quản lý phiên chơi";
+            btnPhien.UseVisualStyleBackColor = true;
+            // 
+            // btnKH
+            // 
+            btnKH.Location = new Point(38, 283);
+            btnKH.Name = "btnKH";
+            btnKH.Size = new Size(144, 41);
+            btnKH.TabIndex = 2;
+            btnKH.Text = "Quản lý khách hàng";
+            btnKH.UseVisualStyleBackColor = true;
+            btnKH.Click += btnKH_Click;
+            // 
+            // btnMap
+            // 
+            btnMap.Location = new Point(38, 186);
+            btnMap.Name = "btnMap";
+            btnMap.Size = new Size(144, 41);
+            btnMap.TabIndex = 2;
+            btnMap.Text = "Sơ đồ máy";
+            btnMap.UseVisualStyleBackColor = true;
+            // 
+            // btnMain
+            // 
+            btnMain.Location = new Point(38, 92);
+            btnMain.Name = "btnMain";
+            btnMain.Size = new Size(144, 41);
+            btnMain.TabIndex = 1;
+            btnMain.Text = "Trang Chủ";
+            btnMain.UseVisualStyleBackColor = true;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.ControlLightLight;
+            label1.Location = new Point(26, 21);
+            label1.Name = "label1";
+            label1.Size = new Size(166, 30);
+            label1.TabIndex = 0;
+            label1.Text = "NET MANAGER";
+            // 
+            // pnlRight
+            // 
+            pnlRight.Controls.Add(pnlContent);
+            pnlRight.Controls.Add(pnlHeader);
+            pnlRight.Dock = DockStyle.Fill;
+            pnlRight.Location = new Point(230, 0);
+            pnlRight.Name = "pnlRight";
+            pnlRight.Size = new Size(918, 661);
+            pnlRight.TabIndex = 1;
+            // 
+            // pnlContent
+            // 
+            pnlContent.BackColor = Color.White;
+            pnlContent.BackgroundImage = (Image)resources.GetObject("pnlContent.BackgroundImage");
+            pnlContent.Controls.Add(label5);
+            pnlContent.Controls.Add(label4);
+            pnlContent.Controls.Add(label3);
+            pnlContent.Controls.Add(pictureBox3);
+            pnlContent.Controls.Add(pictureBox2);
+            pnlContent.Controls.Add(pictureBox1);
+            pnlContent.Dock = DockStyle.Fill;
+            pnlContent.Location = new Point(0, 89);
+            pnlContent.Name = "pnlContent";
+            pnlContent.Size = new Size(918, 572);
+            pnlContent.TabIndex = 1;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(569, 296);
+            label5.Name = "label5";
+            label5.Size = new Size(316, 29);
+            label5.TabIndex = 4;
+            label5.Text = "DỊCH VỤ CHUYÊN NGHIỆP";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(312, 179);
+            label4.Name = "label4";
+            label4.Size = new Size(286, 29);
+            label4.TabIndex = 4;
+            label4.Text = "KHÔNG GIAN HIỆN ĐẠI";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Serpentine", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(75, 87);
+            label3.Name = "label3";
+            label3.Size = new Size(261, 29);
+            label3.TabIndex = 3;
+            label3.Text = "CẤU HÌNH MẠNH MẼ";
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.Location = new Point(520, 316);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(372, 190);
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.TabIndex = 2;
+            pictureBox3.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(292, 197);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(327, 182);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 1;
+            pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(44, 105);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(320, 150);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(37, 99, 235);
+            pnlHeader.Controls.Add(lblDate);
+            pnlHeader.Controls.Add(label2);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(918, 89);
+            pnlHeader.TabIndex = 0;
+            // 
+            // lblDate
+            // 
+            lblDate.AutoSize = true;
+            lblDate.ForeColor = Color.FromArgb(224, 224, 224);
+            lblDate.Location = new Point(24, 62);
+            lblDate.Name = "lblDate";
+            lblDate.Size = new Size(96, 15);
+            lblDate.TabIndex = 1;
+            lblDate.Text = "Ngày tháng năm";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Tekton", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.FromArgb(224, 224, 224);
+            label2.Location = new Point(6, 21);
+            label2.Name = "label2";
+            label2.Size = new Size(244, 48);
+            label2.TabIndex = 0;
+            label2.Text = "Hello Manager!";
+            // 
+            // frm_TrangChu
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(1148, 661);
+            Controls.Add(pnlRight);
+            Controls.Add(pnlSidebar);
+            MinimumSize = new Size(1100, 700);
+            Name = "frm_TrangChu";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "NET MANAGER";
+            pnlSidebar.ResumeLayout(false);
+            pnlSidebar.PerformLayout();
+            pnlRight.ResumeLayout(false);
+            pnlContent.ResumeLayout(false);
+            pnlContent.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private Panel pnlSidebar;
+        private Panel pnlRight;
+        private Panel pnlHeader;
+        private Panel pnlContent;
+        private Label label1;
+        private Button btnMain;
+        private Button btnMap;
+        private Label label2;
+        private Button btnBC;
+        private Button btnFood;
+        private Button btnPhien;
+        private Button btnKH;
+        private Label lblDate;
+        private PictureBox pictureBox3;
+        private PictureBox pictureBox2;
+        private PictureBox pictureBox1;
+        private Label label5;
+        private Label label4;
+        private Label label3;
+    }
+}
