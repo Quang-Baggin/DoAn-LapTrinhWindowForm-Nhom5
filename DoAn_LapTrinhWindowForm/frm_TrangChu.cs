@@ -31,5 +31,10 @@ namespace DoAn_LapTrinhWindowForm
         {
             MoFormCon(new frm_SoDoMay());
         }
+
+        private void btnPhien_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frm_PhienChoi());
+        }
     }
 }
