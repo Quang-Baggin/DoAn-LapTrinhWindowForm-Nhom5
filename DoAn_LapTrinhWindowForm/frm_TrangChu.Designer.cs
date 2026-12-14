@@ -83,6 +83,7 @@
             btnBC.TabIndex = 5;
             btnBC.Text = "Báo cáo và thống kê";
             btnBC.UseVisualStyleBackColor = true;
+            btnBC.Click += btnBC_Click;
             // 
             // btnFood
             // 
