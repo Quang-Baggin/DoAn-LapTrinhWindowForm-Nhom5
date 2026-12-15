@@ -1,6 +1,6 @@
-﻿namespace Menu
+﻿namespace DoAn_LapTrinhWindowForm
 {
-    partial class MenuForm
+    partial class frm_Menu
     {
         /// <summary>
         ///  Required designer variable.
@@ -255,7 +255,7 @@
             lblDanhSach.TabIndex = 0;
             lblDanhSach.Text = "Danh sách món ";
             // 
-            // MenuForm
+            // frm_Menu
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -267,7 +267,7 @@
             Controls.Add(pnlHeader);
             Font = new Font("Segoe UI", 10F);
             MinimumSize = new Size(900, 600);
-            Name = "MenuForm";
+            Name = "frm_Menu";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MENU ĐỒ ĂN";
             pnlHeader.ResumeLayout(false);

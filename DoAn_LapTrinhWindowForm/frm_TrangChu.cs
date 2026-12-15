@@ -41,5 +41,10 @@ namespace DoAn_LapTrinhWindowForm
         {
             MoFormCon(new frm_BaoCaoThongKe());
         }
+
+        private void btnFood_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frm_Menu());
+        }
     }
 }
