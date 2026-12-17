@@ -39,7 +39,6 @@
             btn_ThanhToan = new Button();
             lblTongTien = new Label();
             label2 = new Label();
-            label1 = new Label();
             dgvGioHang = new DataGridView();
             lblGioHang = new Label();
             pnlDoAn = new Panel();
@@ -146,7 +145,6 @@
             pnlThanhToan.Controls.Add(btn_ThanhToan);
             pnlThanhToan.Controls.Add(lblTongTien);
             pnlThanhToan.Controls.Add(label2);
-            pnlThanhToan.Controls.Add(label1);
             pnlThanhToan.Controls.Add(dgvGioHang);
             pnlThanhToan.Controls.Add(lblGioHang);
             pnlThanhToan.Dock = DockStyle.Right;
@@ -187,15 +185,6 @@
             label2.Size = new Size(99, 28);
             label2.TabIndex = 4;
             label2.Text = "Tổng tiền:";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(0, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(45, 19);
-            label1.TabIndex = 3;
-            label1.Text = "label1";
             // 
             // dgvGioHang
             // 
@@ -300,7 +289,6 @@
         private Label lblGioHang;
         private Label lblTongTien;
         private Label label2;
-        private Label label1;
         private Button btn_ThanhToan;
     }
 }
