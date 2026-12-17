@@ -1,6 +1,6 @@
 ﻿namespace DoAn_LapTrinhWindowForm
 {
-    partial class frm_Menu
+    partial class frm_BaoCaoThongKe
     {
         /// <summary>
         /// Required designer variable.
