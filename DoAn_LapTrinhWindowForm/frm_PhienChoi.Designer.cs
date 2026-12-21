@@ -31,6 +31,10 @@
             lblTieuDe = new Label();
             grpDanhSachMay = new GroupBox();
             flpMayVIP = new FlowLayoutPanel();
+            btnVIP01 = new Button();
+            btnVIP02 = new Button();
+            btnVIP03 = new Button();
+            btnVIP04 = new Button();
             flpMayThuong = new FlowLayoutPanel();
             btnPC01 = new Button();
             btnPC02 = new Button();
@@ -44,34 +48,30 @@
             btnPC10 = new Button();
             btnPC11 = new Button();
             btnPC12 = new Button();
-            btnPC14 = new Button();
             btnPC13 = new Button();
+            btnPC14 = new Button();
             btnPC15 = new Button();
+            btnPC16 = new Button();
+            btnPC17 = new Button();
             btnPC18 = new Button();
             btnPC19 = new Button();
             btnPC20 = new Button();
             lblMayVIP = new Label();
             lblMayThuong = new Label();
             grpThongTinMay = new GroupBox();
-            btnPC17 = new Button();
-            btnPC16 = new Button();
-            btnVIP01 = new Button();
-            btnVIP02 = new Button();
-            btnVIP04 = new Button();
-            btnVIP03 = new Button();
-            lblTenMay = new Label();
-            lblTrangThai = new Label();
-            lblKhachHang = new Label();
-            lblTaiKhoan = new Label();
-            lblGioBatDau = new Label();
-            lblThoiGian = new Label();
-            lblConLai = new Label();
-            lblSoDu = new Label();
-            lblDonGia = new Label();
-            lblTamTinh = new Label();
-            btnGiaHan = new Button();
-            btnNgatPhien = new Button();
             btnLamMoi = new Button();
+            btnNgatPhien = new Button();
+            btnGiaHan = new Button();
+            lblTamTinh = new Label();
+            lblDonGia = new Label();
+            lblSoDu = new Label();
+            lblConLai = new Label();
+            lblThoiGian = new Label();
+            lblGioBatDau = new Label();
+            lblTaiKhoan = new Label();
+            lblKhachHang = new Label();
+            lblTrangThai = new Label();
+            lblTenMay = new Label();
             grpDanhSachMay.SuspendLayout();
             flpMayVIP.SuspendLayout();
             flpMayThuong.SuspendLayout();
@@ -113,6 +113,50 @@
             flpMayVIP.Name = "flpMayVIP";
             flpMayVIP.Size = new Size(533, 57);
             flpMayVIP.TabIndex = 3;
+            // 
+            // btnVIP01
+            // 
+            btnVIP01.BackColor = Color.LightGreen;
+            btnVIP01.Font = new Font("Segoe UI", 11F);
+            btnVIP01.Location = new Point(3, 3);
+            btnVIP01.Name = "btnVIP01";
+            btnVIP01.Size = new Size(124, 48);
+            btnVIP01.TabIndex = 0;
+            btnVIP01.Text = "VIP01";
+            btnVIP01.UseVisualStyleBackColor = false;
+            // 
+            // btnVIP02
+            // 
+            btnVIP02.BackColor = Color.LightGreen;
+            btnVIP02.Font = new Font("Segoe UI", 11F);
+            btnVIP02.Location = new Point(133, 3);
+            btnVIP02.Name = "btnVIP02";
+            btnVIP02.Size = new Size(124, 48);
+            btnVIP02.TabIndex = 0;
+            btnVIP02.Text = "VIP02";
+            btnVIP02.UseVisualStyleBackColor = false;
+            // 
+            // btnVIP03
+            // 
+            btnVIP03.BackColor = Color.LightGreen;
+            btnVIP03.Font = new Font("Segoe UI", 11F);
+            btnVIP03.Location = new Point(263, 3);
+            btnVIP03.Name = "btnVIP03";
+            btnVIP03.Size = new Size(124, 48);
+            btnVIP03.TabIndex = 0;
+            btnVIP03.Text = "VIP03";
+            btnVIP03.UseVisualStyleBackColor = false;
+            // 
+            // btnVIP04
+            // 
+            btnVIP04.BackColor = Color.LightGreen;
+            btnVIP04.Font = new Font("Segoe UI", 11F);
+            btnVIP04.Location = new Point(393, 3);
+            btnVIP04.Name = "btnVIP04";
+            btnVIP04.Size = new Size(124, 48);
+            btnVIP04.TabIndex = 0;
+            btnVIP04.Text = "VIP04";
+            btnVIP04.UseVisualStyleBackColor = false;
             // 
             // flpMayThuong
             // 
@@ -275,17 +319,6 @@
             btnPC12.Text = "PC12";
             btnPC12.UseVisualStyleBackColor = false;
             // 
-            // btnPC14
-            // 
-            btnPC14.BackColor = Color.LightGreen;
-            btnPC14.Font = new Font("Segoe UI", 11F);
-            btnPC14.Location = new Point(315, 93);
-            btnPC14.Name = "btnPC14";
-            btnPC14.Size = new Size(98, 39);
-            btnPC14.TabIndex = 0;
-            btnPC14.Text = "PC14";
-            btnPC14.UseVisualStyleBackColor = false;
-            // 
             // btnPC13
             // 
             btnPC13.BackColor = Color.LightGreen;
@@ -297,6 +330,17 @@
             btnPC13.Text = "PC13";
             btnPC13.UseVisualStyleBackColor = false;
             // 
+            // btnPC14
+            // 
+            btnPC14.BackColor = Color.LightGreen;
+            btnPC14.Font = new Font("Segoe UI", 11F);
+            btnPC14.Location = new Point(315, 93);
+            btnPC14.Name = "btnPC14";
+            btnPC14.Size = new Size(98, 39);
+            btnPC14.TabIndex = 0;
+            btnPC14.Text = "PC14";
+            btnPC14.UseVisualStyleBackColor = false;
+            // 
             // btnPC15
             // 
             btnPC15.BackColor = Color.LightGreen;
@@ -307,6 +351,28 @@
             btnPC15.TabIndex = 0;
             btnPC15.Text = "PC15";
             btnPC15.UseVisualStyleBackColor = false;
+            // 
+            // btnPC16
+            // 
+            btnPC16.BackColor = Color.LightGreen;
+            btnPC16.Font = new Font("Segoe UI", 11F);
+            btnPC16.Location = new Point(3, 138);
+            btnPC16.Name = "btnPC16";
+            btnPC16.Size = new Size(98, 39);
+            btnPC16.TabIndex = 0;
+            btnPC16.Text = "PC16";
+            btnPC16.UseVisualStyleBackColor = false;
+            // 
+            // btnPC17
+            // 
+            btnPC17.BackColor = Color.LightGreen;
+            btnPC17.Font = new Font("Segoe UI", 11F);
+            btnPC17.Location = new Point(107, 138);
+            btnPC17.Name = "btnPC17";
+            btnPC17.Size = new Size(98, 39);
+            btnPC17.TabIndex = 0;
+            btnPC17.Text = "PC17";
+            btnPC17.UseVisualStyleBackColor = false;
             // 
             // btnPC18
             // 
@@ -376,87 +442,118 @@
             grpThongTinMay.Controls.Add(lblTenMay);
             grpThongTinMay.Location = new Point(622, 83);
             grpThongTinMay.Name = "grpThongTinMay";
-            grpThongTinMay.Size = new Size(236, 430);
+            grpThongTinMay.Size = new Size(296, 430);
             grpThongTinMay.TabIndex = 2;
             grpThongTinMay.TabStop = false;
             grpThongTinMay.Text = "Thông tin máy";
             // 
-            // btnPC17
+            // btnLamMoi
             // 
-            btnPC17.BackColor = Color.LightGreen;
-            btnPC17.Font = new Font("Segoe UI", 11F);
-            btnPC17.Location = new Point(107, 138);
-            btnPC17.Name = "btnPC17";
-            btnPC17.Size = new Size(98, 39);
-            btnPC17.TabIndex = 0;
-            btnPC17.Text = "PC17";
-            btnPC17.UseVisualStyleBackColor = false;
+            btnLamMoi.BackColor = Color.SteelBlue;
+            btnLamMoi.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            btnLamMoi.ForeColor = Color.White;
+            btnLamMoi.Location = new Point(43, 386);
+            btnLamMoi.Name = "btnLamMoi";
+            btnLamMoi.Size = new Size(220, 35);
+            btnLamMoi.TabIndex = 10;
+            btnLamMoi.Text = "LÀM MỚI";
+            btnLamMoi.UseVisualStyleBackColor = false;
             // 
-            // btnPC16
+            // btnNgatPhien
             // 
-            btnPC16.BackColor = Color.LightGreen;
-            btnPC16.Font = new Font("Segoe UI", 11F);
-            btnPC16.Location = new Point(3, 138);
-            btnPC16.Name = "btnPC16";
-            btnPC16.Size = new Size(98, 39);
-            btnPC16.TabIndex = 0;
-            btnPC16.Text = "PC16";
-            btnPC16.UseVisualStyleBackColor = false;
+            btnNgatPhien.BackColor = Color.IndianRed;
+            btnNgatPhien.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            btnNgatPhien.ForeColor = Color.White;
+            btnNgatPhien.Location = new Point(162, 345);
+            btnNgatPhien.Name = "btnNgatPhien";
+            btnNgatPhien.Size = new Size(110, 35);
+            btnNgatPhien.TabIndex = 4;
+            btnNgatPhien.Text = "NGẮT PHIÊN";
+            btnNgatPhien.UseVisualStyleBackColor = false;
             // 
-            // btnVIP01
+            // btnGiaHan
             // 
-            btnVIP01.BackColor = Color.LightGreen;
-            btnVIP01.Font = new Font("Segoe UI", 11F);
-            btnVIP01.Location = new Point(3, 3);
-            btnVIP01.Name = "btnVIP01";
-            btnVIP01.Size = new Size(124, 48);
-            btnVIP01.TabIndex = 0;
-            btnVIP01.Text = "VIP01";
-            btnVIP01.UseVisualStyleBackColor = false;
+            btnGiaHan.BackColor = Color.Goldenrod;
+            btnGiaHan.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            btnGiaHan.ForeColor = Color.White;
+            btnGiaHan.Location = new Point(35, 347);
+            btnGiaHan.Name = "btnGiaHan";
+            btnGiaHan.Size = new Size(100, 35);
+            btnGiaHan.TabIndex = 4;
+            btnGiaHan.Text = "GIA HẠN";
+            btnGiaHan.UseVisualStyleBackColor = false;
             // 
-            // btnVIP02
+            // lblTamTinh
             // 
-            btnVIP02.BackColor = Color.LightGreen;
-            btnVIP02.Font = new Font("Segoe UI", 11F);
-            btnVIP02.Location = new Point(133, 3);
-            btnVIP02.Name = "btnVIP02";
-            btnVIP02.Size = new Size(124, 48);
-            btnVIP02.TabIndex = 0;
-            btnVIP02.Text = "VIP02";
-            btnVIP02.UseVisualStyleBackColor = false;
+            lblTamTinh.Font = new Font("Segoe UI", 9F);
+            lblTamTinh.Location = new Point(13, 317);
+            lblTamTinh.Name = "lblTamTinh";
+            lblTamTinh.Size = new Size(228, 27);
+            lblTamTinh.TabIndex = 9;
+            lblTamTinh.Text = "Tiền tạm tính: --";
             // 
-            // btnVIP04
+            // lblDonGia
             // 
-            btnVIP04.BackColor = Color.LightGreen;
-            btnVIP04.Font = new Font("Segoe UI", 11F);
-            btnVIP04.Location = new Point(393, 3);
-            btnVIP04.Name = "btnVIP04";
-            btnVIP04.Size = new Size(124, 48);
-            btnVIP04.TabIndex = 0;
-            btnVIP04.Text = "VIP04";
-            btnVIP04.UseVisualStyleBackColor = false;
+            lblDonGia.Font = new Font("Segoe UI", 9F);
+            lblDonGia.Location = new Point(13, 287);
+            lblDonGia.Name = "lblDonGia";
+            lblDonGia.Size = new Size(228, 27);
+            lblDonGia.TabIndex = 8;
+            lblDonGia.Text = "Đơn giá: --";
             // 
-            // btnVIP03
+            // lblSoDu
             // 
-            btnVIP03.BackColor = Color.LightGreen;
-            btnVIP03.Font = new Font("Segoe UI", 11F);
-            btnVIP03.Location = new Point(263, 3);
-            btnVIP03.Name = "btnVIP03";
-            btnVIP03.Size = new Size(124, 48);
-            btnVIP03.TabIndex = 0;
-            btnVIP03.Text = "VIP03";
-            btnVIP03.UseVisualStyleBackColor = false;
+            lblSoDu.Font = new Font("Segoe UI", 9F);
+            lblSoDu.Location = new Point(13, 257);
+            lblSoDu.Name = "lblSoDu";
+            lblSoDu.Size = new Size(228, 30);
+            lblSoDu.TabIndex = 7;
+            lblSoDu.Text = "Số dư: --";
             // 
-            // lblTenMay
+            // lblConLai
             // 
-            lblTenMay.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            lblTenMay.ForeColor = Color.DarkBlue;
-            lblTenMay.Location = new Point(9, 26);
-            lblTenMay.Name = "lblTenMay";
-            lblTenMay.Size = new Size(200, 35);
-            lblTenMay.TabIndex = 0;
-            lblTenMay.Text = "CHƯA CHỌN MÁY";
-            lblTenMay.TextAlign = ContentAlignment.MiddleCenter;
+            lblConLai.Font = new Font("Segoe UI", 9F);
+            lblConLai.Location = new Point(13, 226);
+            lblConLai.Name = "lblConLai";
+            lblConLai.Size = new Size(228, 31);
+            lblConLai.TabIndex = 6;
+            lblConLai.Text = "Còn lại: --";
+            // 
+            // lblThoiGian
+            // 
+            lblThoiGian.Font = new Font("Segoe UI", 9F);
+            lblThoiGian.Location = new Point(13, 196);
+            lblThoiGian.Name = "lblThoiGian";
+            lblThoiGian.Size = new Size(219, 29);
+            lblThoiGian.TabIndex = 5;
+            lblThoiGian.Text = "Đã chơi: --";
+            // 
+            // lblGioBatDau
+            // 
+            lblGioBatDau.Font = new Font("Segoe UI", 9F);
+            lblGioBatDau.Location = new Point(13, 165);
+            lblGioBatDau.Name = "lblGioBatDau";
+            lblGioBatDau.Size = new Size(228, 41);
+            lblGioBatDau.TabIndex = 4;
+            lblGioBatDau.Text = "Giờ bắt đầu: --";
+            // 
+            // lblTaiKhoan
+            // 
+            lblTaiKhoan.Font = new Font("Segoe UI", 9F);
+            lblTaiKhoan.Location = new Point(13, 135);
+            lblTaiKhoan.Name = "lblTaiKhoan";
+            lblTaiKhoan.Size = new Size(259, 30);
+            lblTaiKhoan.TabIndex = 3;
+            lblTaiKhoan.Text = "Tài khoản: --";
+            // 
+            // lblKhachHang
+            // 
+            lblKhachHang.Font = new Font("Segoe UI", 9F);
+            lblKhachHang.Location = new Point(13, 104);
+            lblKhachHang.Name = "lblKhachHang";
+            lblKhachHang.Size = new Size(277, 31);
+            lblKhachHang.TabIndex = 2;
+            lblKhachHang.Text = "Khách hàng: --";
             // 
             // lblTrangThai
             // 
@@ -469,113 +566,16 @@
             lblTrangThai.TabIndex = 1;
             lblTrangThai.Text = "Trạng thái: Chưa chọn";
             // 
-            // lblKhachHang
+            // lblTenMay
             // 
-            lblKhachHang.Font = new Font("Segoe UI", 9F);
-            lblKhachHang.Location = new Point(13, 104);
-            lblKhachHang.Name = "lblKhachHang";
-            lblKhachHang.Size = new Size(122, 31);
-            lblKhachHang.TabIndex = 2;
-            lblKhachHang.Text = "Khách hàng: --";
-            // 
-            // lblTaiKhoan
-            // 
-            lblTaiKhoan.Font = new Font("Segoe UI", 9F);
-            lblTaiKhoan.Location = new Point(13, 135);
-            lblTaiKhoan.Name = "lblTaiKhoan";
-            lblTaiKhoan.Size = new Size(122, 30);
-            lblTaiKhoan.TabIndex = 3;
-            lblTaiKhoan.Text = "Tài khoản: --";
-            // 
-            // lblGioBatDau
-            // 
-            lblGioBatDau.Font = new Font("Segoe UI", 9F);
-            lblGioBatDau.Location = new Point(13, 165);
-            lblGioBatDau.Name = "lblGioBatDau";
-            lblGioBatDau.Size = new Size(122, 41);
-            lblGioBatDau.TabIndex = 4;
-            lblGioBatDau.Text = "Giờ bắt đầu: --";
-            // 
-            // lblThoiGian
-            // 
-            lblThoiGian.Font = new Font("Segoe UI", 9F);
-            lblThoiGian.Location = new Point(13, 196);
-            lblThoiGian.Name = "lblThoiGian";
-            lblThoiGian.Size = new Size(113, 29);
-            lblThoiGian.TabIndex = 5;
-            lblThoiGian.Text = "Đã chơi: --";
-            // 
-            // lblConLai
-            // 
-            lblConLai.Font = new Font("Segoe UI", 9F);
-            lblConLai.Location = new Point(13, 226);
-            lblConLai.Name = "lblConLai";
-            lblConLai.Size = new Size(122, 31);
-            lblConLai.TabIndex = 6;
-            lblConLai.Text = "Còn lại: --";
-            // 
-            // lblSoDu
-            // 
-            lblSoDu.Font = new Font("Segoe UI", 9F);
-            lblSoDu.Location = new Point(13, 257);
-            lblSoDu.Name = "lblSoDu";
-            lblSoDu.Size = new Size(122, 30);
-            lblSoDu.TabIndex = 7;
-            lblSoDu.Text = "Số dư: --";
-            // 
-            // lblDonGia
-            // 
-            lblDonGia.Font = new Font("Segoe UI", 9F);
-            lblDonGia.Location = new Point(13, 287);
-            lblDonGia.Name = "lblDonGia";
-            lblDonGia.Size = new Size(122, 27);
-            lblDonGia.TabIndex = 8;
-            lblDonGia.Text = "Đơn giá: --";
-            // 
-            // lblTamTinh
-            // 
-            lblTamTinh.Font = new Font("Segoe UI", 9F);
-            lblTamTinh.Location = new Point(13, 317);
-            lblTamTinh.Name = "lblTamTinh";
-            lblTamTinh.Size = new Size(122, 27);
-            lblTamTinh.TabIndex = 9;
-            lblTamTinh.Text = "Tiền tạm tính: --";
-            // 
-            // btnGiaHan
-            // 
-            btnGiaHan.BackColor = Color.Goldenrod;
-            btnGiaHan.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnGiaHan.ForeColor = Color.White;
-            btnGiaHan.Location = new Point(9, 347);
-            btnGiaHan.Name = "btnGiaHan";
-            btnGiaHan.Size = new Size(100, 35);
-            btnGiaHan.TabIndex = 4;
-            btnGiaHan.Text = "GIA HẠN";
-            btnGiaHan.UseVisualStyleBackColor = false;
-            // 
-            // btnNgatPhien
-            // 
-            btnNgatPhien.BackColor = Color.IndianRed;
-            btnNgatPhien.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnNgatPhien.ForeColor = Color.White;
-            btnNgatPhien.Location = new Point(120, 347);
-            btnNgatPhien.Name = "btnNgatPhien";
-            btnNgatPhien.Size = new Size(110, 35);
-            btnNgatPhien.TabIndex = 4;
-            btnNgatPhien.Text = "NGẮT PHIÊN";
-            btnNgatPhien.UseVisualStyleBackColor = false;
-            // 
-            // btnLamMoi
-            // 
-            btnLamMoi.BackColor = Color.SteelBlue;
-            btnLamMoi.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnLamMoi.ForeColor = Color.White;
-            btnLamMoi.Location = new Point(10, 386);
-            btnLamMoi.Name = "btnLamMoi";
-            btnLamMoi.Size = new Size(220, 35);
-            btnLamMoi.TabIndex = 10;
-            btnLamMoi.Text = "LÀM MỚI";
-            btnLamMoi.UseVisualStyleBackColor = false;
+            lblTenMay.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            lblTenMay.ForeColor = Color.DarkBlue;
+            lblTenMay.Location = new Point(35, 25);
+            lblTenMay.Name = "lblTenMay";
+            lblTenMay.Size = new Size(200, 35);
+            lblTenMay.TabIndex = 0;
+            lblTenMay.Text = "CHƯA CHỌN MÁY";
+            lblTenMay.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // frm_PhienChoi
             // 

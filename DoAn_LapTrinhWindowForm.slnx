@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="DoAn_LapTrinhWindowForm/DoAn_LapTrinhWindowForm.csproj" />
+  <Project Path="DoAn_LapTrinhWindowForm.BLL/DoAn_LapTrinhWindowForm.BLL.csproj" Id="e616ca06-491e-45c1-ad12-cfe0cfd8b599" />
+  <Project Path="DoAn_LapTrinhWindowForm.DAL/DoAn_LapTrinhWindowForm.DAL.csproj" Id="602606be-5caf-4c2e-a3bb-7729eb1f467c" />
+  <Project Path="DoAn_LapTrinhWindowForm/DoAn_LapTrinhWindowForm.UI.csproj" />
 </Solution>

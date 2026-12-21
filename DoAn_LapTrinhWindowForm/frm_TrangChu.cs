@@ -24,7 +24,7 @@ namespace DoAn_LapTrinhWindowForm
 
         private void btnKH_Click(object sender, EventArgs e)
         {
-            MoFormCon(new frm_KhachHang());
+            MoFormCon(new frm_NhanVien());
         }
 
         private void btnMap_Click(object sender, EventArgs e)
@@ -36,5 +36,15 @@ namespace DoAn_LapTrinhWindowForm
         {
             MoFormCon(new frm_PhienChoi());
         }
-    }
+        private void btnBC_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frm_BaoCaoThongKe());
+        }
+
+        private void btnFood_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frm_Menu());
+        }    }
 }
+
+

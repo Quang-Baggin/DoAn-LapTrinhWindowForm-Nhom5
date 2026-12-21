@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace DoAn_LapTrinhWindowForm
 {
-    public partial class frm_KhachHang : Form
+    public partial class frm_NhanVien : Form
     {
-        public frm_KhachHang()
+        public frm_NhanVien()
         {
             InitializeComponent();
         }
