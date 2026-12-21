@@ -83,9 +83,9 @@
             lblTieuDe.BackColor = Color.Transparent;
             lblTieuDe.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 163);
             lblTieuDe.ForeColor = Color.Black;
-            lblTieuDe.Location = new Point(178, 13);
+            lblTieuDe.Location = new Point(156, 10);
             lblTieuDe.Name = "lblTieuDe";
-            lblTieuDe.Size = new Size(533, 48);
+            lblTieuDe.Size = new Size(466, 36);
             lblTieuDe.TabIndex = 0;
             lblTieuDe.Text = "QUẢN LÝ PHIÊN CHƠI";
             lblTieuDe.TextAlign = ContentAlignment.MiddleCenter;
@@ -96,9 +96,11 @@
             grpDanhSachMay.Controls.Add(flpMayThuong);
             grpDanhSachMay.Controls.Add(lblMayVIP);
             grpDanhSachMay.Controls.Add(lblMayThuong);
-            grpDanhSachMay.Location = new Point(27, 83);
+            grpDanhSachMay.Location = new Point(24, 62);
+            grpDanhSachMay.Margin = new Padding(3, 2, 3, 2);
             grpDanhSachMay.Name = "grpDanhSachMay";
-            grpDanhSachMay.Size = new Size(578, 370);
+            grpDanhSachMay.Padding = new Padding(3, 2, 3, 2);
+            grpDanhSachMay.Size = new Size(506, 278);
             grpDanhSachMay.TabIndex = 1;
             grpDanhSachMay.TabStop = false;
             grpDanhSachMay.Text = "Danh sách máy";
@@ -109,9 +111,10 @@
             flpMayVIP.Controls.Add(btnVIP02);
             flpMayVIP.Controls.Add(btnVIP03);
             flpMayVIP.Controls.Add(btnVIP04);
-            flpMayVIP.Location = new Point(13, 301);
+            flpMayVIP.Location = new Point(11, 226);
+            flpMayVIP.Margin = new Padding(3, 2, 3, 2);
             flpMayVIP.Name = "flpMayVIP";
-            flpMayVIP.Size = new Size(533, 57);
+            flpMayVIP.Size = new Size(466, 43);
             flpMayVIP.TabIndex = 3;
             // 
             // btnVIP01
@@ -181,9 +184,10 @@
             flpMayThuong.Controls.Add(btnPC18);
             flpMayThuong.Controls.Add(btnPC19);
             flpMayThuong.Controls.Add(btnPC20);
-            flpMayThuong.Location = new Point(13, 48);
+            flpMayThuong.Location = new Point(11, 36);
+            flpMayThuong.Margin = new Padding(3, 2, 3, 2);
             flpMayThuong.Name = "flpMayThuong";
-            flpMayThuong.Size = new Size(533, 191);
+            flpMayThuong.Size = new Size(466, 143);
             flpMayThuong.TabIndex = 2;
             flpMayThuong.Paint += flpMayThuong_Paint;
             // 
@@ -191,9 +195,10 @@
             // 
             btnPC01.BackColor = Color.LightGreen;
             btnPC01.Font = new Font("Segoe UI", 11F);
-            btnPC01.Location = new Point(3, 3);
+            btnPC01.Location = new Point(3, 2);
+            btnPC01.Margin = new Padding(3, 2, 3, 2);
             btnPC01.Name = "btnPC01";
-            btnPC01.Size = new Size(98, 39);
+            btnPC01.Size = new Size(86, 29);
             btnPC01.TabIndex = 0;
             btnPC01.Text = "PC01";
             btnPC01.UseVisualStyleBackColor = false;
@@ -202,9 +207,10 @@
             // 
             btnPC02.BackColor = Color.LightGreen;
             btnPC02.Font = new Font("Segoe UI", 11F);
-            btnPC02.Location = new Point(107, 3);
+            btnPC02.Location = new Point(95, 2);
+            btnPC02.Margin = new Padding(3, 2, 3, 2);
             btnPC02.Name = "btnPC02";
-            btnPC02.Size = new Size(98, 39);
+            btnPC02.Size = new Size(86, 29);
             btnPC02.TabIndex = 0;
             btnPC02.Text = "PC02";
             btnPC02.UseVisualStyleBackColor = false;
@@ -213,9 +219,10 @@
             // 
             btnPC03.BackColor = Color.LightGreen;
             btnPC03.Font = new Font("Segoe UI", 11F);
-            btnPC03.Location = new Point(211, 3);
+            btnPC03.Location = new Point(187, 2);
+            btnPC03.Margin = new Padding(3, 2, 3, 2);
             btnPC03.Name = "btnPC03";
-            btnPC03.Size = new Size(98, 39);
+            btnPC03.Size = new Size(86, 29);
             btnPC03.TabIndex = 0;
             btnPC03.Text = "PC03";
             btnPC03.UseVisualStyleBackColor = false;
@@ -224,9 +231,10 @@
             // 
             btnPC04.BackColor = Color.LightGreen;
             btnPC04.Font = new Font("Segoe UI", 11F);
-            btnPC04.Location = new Point(315, 3);
+            btnPC04.Location = new Point(279, 2);
+            btnPC04.Margin = new Padding(3, 2, 3, 2);
             btnPC04.Name = "btnPC04";
-            btnPC04.Size = new Size(98, 39);
+            btnPC04.Size = new Size(86, 29);
             btnPC04.TabIndex = 0;
             btnPC04.Text = "PC04";
             btnPC04.UseVisualStyleBackColor = false;
@@ -235,9 +243,10 @@
             // 
             btnPC05.BackColor = Color.LightGreen;
             btnPC05.Font = new Font("Segoe UI", 11F);
-            btnPC05.Location = new Point(419, 3);
+            btnPC05.Location = new Point(371, 2);
+            btnPC05.Margin = new Padding(3, 2, 3, 2);
             btnPC05.Name = "btnPC05";
-            btnPC05.Size = new Size(98, 39);
+            btnPC05.Size = new Size(86, 29);
             btnPC05.TabIndex = 0;
             btnPC05.Text = "PC05";
             btnPC05.UseVisualStyleBackColor = false;
@@ -246,9 +255,10 @@
             // 
             btnPC06.BackColor = Color.LightGreen;
             btnPC06.Font = new Font("Segoe UI", 11F);
-            btnPC06.Location = new Point(3, 48);
+            btnPC06.Location = new Point(3, 35);
+            btnPC06.Margin = new Padding(3, 2, 3, 2);
             btnPC06.Name = "btnPC06";
-            btnPC06.Size = new Size(98, 39);
+            btnPC06.Size = new Size(86, 29);
             btnPC06.TabIndex = 0;
             btnPC06.Text = "PC06";
             btnPC06.UseVisualStyleBackColor = false;
@@ -257,9 +267,10 @@
             // 
             btnPC07.BackColor = Color.LightGreen;
             btnPC07.Font = new Font("Segoe UI", 11F);
-            btnPC07.Location = new Point(107, 48);
+            btnPC07.Location = new Point(95, 35);
+            btnPC07.Margin = new Padding(3, 2, 3, 2);
             btnPC07.Name = "btnPC07";
-            btnPC07.Size = new Size(98, 39);
+            btnPC07.Size = new Size(86, 29);
             btnPC07.TabIndex = 0;
             btnPC07.Text = "PC07";
             btnPC07.UseVisualStyleBackColor = false;
@@ -268,9 +279,10 @@
             // 
             btnPC08.BackColor = Color.LightGreen;
             btnPC08.Font = new Font("Segoe UI", 11F);
-            btnPC08.Location = new Point(211, 48);
+            btnPC08.Location = new Point(187, 35);
+            btnPC08.Margin = new Padding(3, 2, 3, 2);
             btnPC08.Name = "btnPC08";
-            btnPC08.Size = new Size(98, 39);
+            btnPC08.Size = new Size(86, 29);
             btnPC08.TabIndex = 0;
             btnPC08.Text = "PC08";
             btnPC08.UseVisualStyleBackColor = false;
@@ -279,9 +291,10 @@
             // 
             btnPC09.BackColor = Color.LightGreen;
             btnPC09.Font = new Font("Segoe UI", 11F);
-            btnPC09.Location = new Point(315, 48);
+            btnPC09.Location = new Point(279, 35);
+            btnPC09.Margin = new Padding(3, 2, 3, 2);
             btnPC09.Name = "btnPC09";
-            btnPC09.Size = new Size(98, 39);
+            btnPC09.Size = new Size(86, 29);
             btnPC09.TabIndex = 0;
             btnPC09.Text = "PC09";
             btnPC09.UseVisualStyleBackColor = false;
@@ -290,9 +303,10 @@
             // 
             btnPC10.BackColor = Color.LightGreen;
             btnPC10.Font = new Font("Segoe UI", 11F);
-            btnPC10.Location = new Point(419, 48);
+            btnPC10.Location = new Point(371, 35);
+            btnPC10.Margin = new Padding(3, 2, 3, 2);
             btnPC10.Name = "btnPC10";
-            btnPC10.Size = new Size(98, 39);
+            btnPC10.Size = new Size(86, 29);
             btnPC10.TabIndex = 0;
             btnPC10.Text = "PC10";
             btnPC10.UseVisualStyleBackColor = false;
@@ -301,9 +315,10 @@
             // 
             btnPC11.BackColor = Color.LightGreen;
             btnPC11.Font = new Font("Segoe UI", 11F);
-            btnPC11.Location = new Point(3, 93);
+            btnPC11.Location = new Point(3, 68);
+            btnPC11.Margin = new Padding(3, 2, 3, 2);
             btnPC11.Name = "btnPC11";
-            btnPC11.Size = new Size(98, 39);
+            btnPC11.Size = new Size(86, 29);
             btnPC11.TabIndex = 0;
             btnPC11.Text = "PC11";
             btnPC11.UseVisualStyleBackColor = false;
@@ -312,9 +327,10 @@
             // 
             btnPC12.BackColor = Color.LightGreen;
             btnPC12.Font = new Font("Segoe UI", 11F);
-            btnPC12.Location = new Point(107, 93);
+            btnPC12.Location = new Point(95, 68);
+            btnPC12.Margin = new Padding(3, 2, 3, 2);
             btnPC12.Name = "btnPC12";
-            btnPC12.Size = new Size(98, 39);
+            btnPC12.Size = new Size(86, 29);
             btnPC12.TabIndex = 0;
             btnPC12.Text = "PC12";
             btnPC12.UseVisualStyleBackColor = false;
@@ -323,9 +339,10 @@
             // 
             btnPC13.BackColor = Color.LightGreen;
             btnPC13.Font = new Font("Segoe UI", 11F);
-            btnPC13.Location = new Point(211, 93);
+            btnPC13.Location = new Point(187, 68);
+            btnPC13.Margin = new Padding(3, 2, 3, 2);
             btnPC13.Name = "btnPC13";
-            btnPC13.Size = new Size(98, 39);
+            btnPC13.Size = new Size(86, 29);
             btnPC13.TabIndex = 0;
             btnPC13.Text = "PC13";
             btnPC13.UseVisualStyleBackColor = false;
@@ -345,9 +362,10 @@
             // 
             btnPC15.BackColor = Color.LightGreen;
             btnPC15.Font = new Font("Segoe UI", 11F);
-            btnPC15.Location = new Point(419, 93);
+            btnPC15.Location = new Point(371, 68);
+            btnPC15.Margin = new Padding(3, 2, 3, 2);
             btnPC15.Name = "btnPC15";
-            btnPC15.Size = new Size(98, 39);
+            btnPC15.Size = new Size(86, 29);
             btnPC15.TabIndex = 0;
             btnPC15.Text = "PC15";
             btnPC15.UseVisualStyleBackColor = false;
@@ -370,6 +388,10 @@
             btnPC17.Location = new Point(107, 138);
             btnPC17.Name = "btnPC17";
             btnPC17.Size = new Size(98, 39);
+            btnPC17.Location = new Point(95, 101);
+            btnPC17.Margin = new Padding(3, 2, 3, 2);
+            btnPC17.Name = "btnPC17";
+            btnPC17.Size = new Size(86, 29);
             btnPC17.TabIndex = 0;
             btnPC17.Text = "PC17";
             btnPC17.UseVisualStyleBackColor = false;
@@ -378,9 +400,10 @@
             // 
             btnPC18.BackColor = Color.LightGreen;
             btnPC18.Font = new Font("Segoe UI", 11F);
-            btnPC18.Location = new Point(211, 138);
+            btnPC18.Location = new Point(187, 101);
+            btnPC18.Margin = new Padding(3, 2, 3, 2);
             btnPC18.Name = "btnPC18";
-            btnPC18.Size = new Size(98, 39);
+            btnPC18.Size = new Size(86, 29);
             btnPC18.TabIndex = 0;
             btnPC18.Text = "PC18";
             btnPC18.UseVisualStyleBackColor = false;
@@ -389,9 +412,10 @@
             // 
             btnPC19.BackColor = Color.LightGreen;
             btnPC19.Font = new Font("Segoe UI", 11F);
-            btnPC19.Location = new Point(315, 138);
+            btnPC19.Location = new Point(279, 101);
+            btnPC19.Margin = new Padding(3, 2, 3, 2);
             btnPC19.Name = "btnPC19";
-            btnPC19.Size = new Size(98, 39);
+            btnPC19.Size = new Size(86, 29);
             btnPC19.TabIndex = 0;
             btnPC19.Text = "PC19";
             btnPC19.UseVisualStyleBackColor = false;
@@ -400,9 +424,10 @@
             // 
             btnPC20.BackColor = Color.LightGreen;
             btnPC20.Font = new Font("Segoe UI", 11F);
-            btnPC20.Location = new Point(419, 138);
+            btnPC20.Location = new Point(371, 101);
+            btnPC20.Margin = new Padding(3, 2, 3, 2);
             btnPC20.Name = "btnPC20";
-            btnPC20.Size = new Size(98, 39);
+            btnPC20.Size = new Size(86, 29);
             btnPC20.TabIndex = 0;
             btnPC20.Text = "PC20";
             btnPC20.UseVisualStyleBackColor = false;
@@ -410,18 +435,18 @@
             // lblMayVIP
             // 
             lblMayVIP.AutoSize = true;
-            lblMayVIP.Location = new Point(13, 275);
+            lblMayVIP.Location = new Point(11, 206);
             lblMayVIP.Name = "lblMayVIP";
-            lblMayVIP.Size = new Size(64, 20);
+            lblMayVIP.Size = new Size(52, 15);
             lblMayVIP.TabIndex = 1;
             lblMayVIP.Text = "MÁY VIP";
             // 
             // lblMayThuong
             // 
             lblMayThuong.AutoSize = true;
-            lblMayThuong.Location = new Point(13, 25);
+            lblMayThuong.Location = new Point(11, 19);
             lblMayThuong.Name = "lblMayThuong";
-            lblMayThuong.Size = new Size(105, 20);
+            lblMayThuong.Size = new Size(85, 15);
             lblMayThuong.TabIndex = 0;
             lblMayThuong.Text = "MÁY THƯỜNG";
             // 
@@ -440,9 +465,12 @@
             grpThongTinMay.Controls.Add(lblKhachHang);
             grpThongTinMay.Controls.Add(lblTrangThai);
             grpThongTinMay.Controls.Add(lblTenMay);
-            grpThongTinMay.Location = new Point(622, 83);
+            grpThongTinMay.Location = new Point(544, 62);
+            grpThongTinMay.Margin = new Padding(3, 2, 3, 2);
             grpThongTinMay.Name = "grpThongTinMay";
             grpThongTinMay.Size = new Size(296, 430);
+            grpThongTinMay.Padding = new Padding(3, 2, 3, 2);
+            grpThongTinMay.Size = new Size(206, 322);
             grpThongTinMay.TabIndex = 2;
             grpThongTinMay.TabStop = false;
             grpThongTinMay.Text = "Thông tin máy";
@@ -455,6 +483,10 @@
             btnLamMoi.Location = new Point(43, 386);
             btnLamMoi.Name = "btnLamMoi";
             btnLamMoi.Size = new Size(220, 35);
+            btnLamMoi.Location = new Point(9, 290);
+            btnLamMoi.Margin = new Padding(3, 2, 3, 2);
+            btnLamMoi.Name = "btnLamMoi";
+            btnLamMoi.Size = new Size(192, 26);
             btnLamMoi.TabIndex = 10;
             btnLamMoi.Text = "LÀM MỚI";
             btnLamMoi.UseVisualStyleBackColor = false;
@@ -467,6 +499,10 @@
             btnNgatPhien.Location = new Point(162, 345);
             btnNgatPhien.Name = "btnNgatPhien";
             btnNgatPhien.Size = new Size(110, 35);
+            btnNgatPhien.Location = new Point(105, 260);
+            btnNgatPhien.Margin = new Padding(3, 2, 3, 2);
+            btnNgatPhien.Name = "btnNgatPhien";
+            btnNgatPhien.Size = new Size(96, 26);
             btnNgatPhien.TabIndex = 4;
             btnNgatPhien.Text = "NGẮT PHIÊN";
             btnNgatPhien.UseVisualStyleBackColor = false;
@@ -513,7 +549,7 @@
             // lblConLai
             // 
             lblConLai.Font = new Font("Segoe UI", 9F);
-            lblConLai.Location = new Point(13, 226);
+            lblConLai.Location = new Point(11, 170);
             lblConLai.Name = "lblConLai";
             lblConLai.Size = new Size(228, 31);
             lblConLai.TabIndex = 6;
@@ -579,16 +615,17 @@
             // 
             // frm_PhienChoi
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(982, 553);
+            ClientSize = new Size(859, 415);
             Controls.Add(grpThongTinMay);
             Controls.Add(grpDanhSachMay);
             Controls.Add(lblTieuDe);
             Font = new Font("Segoe UI", 9F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Location = new Point(200, 15);
+            Margin = new Padding(3, 2, 3, 2);
             MaximizeBox = false;
             Name = "frm_PhienChoi";
             Text = "frm_PhienChoi";
