@@ -109,7 +109,7 @@
             btnKH.Name = "btnKH";
             btnKH.Size = new Size(144, 40);
             btnKH.TabIndex = 2;
-            btnKH.Text = "Quản lý khách hàng";
+            btnKH.Text = "Quản lý Tài Khoản";
             btnKH.UseVisualStyleBackColor = true;
             btnKH.Click += btnKH_Click;
             // 
