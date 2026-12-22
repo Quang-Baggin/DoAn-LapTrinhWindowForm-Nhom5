@@ -31,6 +31,10 @@
             lblTieuDe = new Label();
             grpDanhSachMay = new GroupBox();
             flpMayVIP = new FlowLayoutPanel();
+            btnVIP01 = new Button();
+            btnVIP02 = new Button();
+            btnVIP03 = new Button();
+            btnVIP04 = new Button();
             flpMayThuong = new FlowLayoutPanel();
             btnPC01 = new Button();
             btnPC02 = new Button();

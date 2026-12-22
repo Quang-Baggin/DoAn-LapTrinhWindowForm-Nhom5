@@ -5,16 +5,172 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.Linq;
+using DoAn_LapTrinhWindowForm.DAL;
+using Microsoft.EntityFrameworkCore;
 
 namespace DoAn_LapTrinhWindowForm
 {
     public partial class frm_PhienChoi : Form
     {
+        private Button[] cacNutMay;
+        private System.Windows.Forms.Timer timerTrangThai;
         public frm_PhienChoi()
         {
             InitializeComponent();
+            cacNutMay = new Button[]
+            {
+                btnPC01, btnPC02, btnPC03, btnPC04, btnPC05,
+                btnPC06, btnPC07, btnPC08, btnPC09, btnPC10,
+                btnPC11, btnPC12, btnPC13, btnPC14, btnPC15,
+                btnPC16, btnPC17, btnPC18, btnPC19, btnPC20
+            };
+
+            foreach (Button nut in cacNutMay)
+            {
+                nut.Click += NutMay_Click;
+            }
+
+            btnLamMoi.Click += BtnLamMoi_Click;
+            CapNhatMauMay();
+            timerTrangThai = new System.Windows.Forms.Timer();
+            timerTrangThai.Interval = 15000;
+            timerTrangThai.Tick += (s, e) => CapNhatMauMay();
+            timerTrangThai.Start();
+
+            FormClosed += (s, e) => timerTrangThai.Dispose();
         }
 
+        //Hiển thị thông tin phiên chơi khi bấm vào nút máy
+        private void NutMay_Click(object sender, EventArgs e)
+        {
+            Button nutDuocBam = (Button)sender;
+
+            // PC01 -> 1, PC02 -> 2, ...
+            int maMay = int.Parse(nutDuocBam.Text.Substring(2));
+
+            using var db = new QLTiemNetDbContext();
+
+            DateTime hienTai = DateTime.Now;
+
+            var phien = db.PhienChois
+                .Include(p => p.TaiKhoan)
+                .Include(p => p.ThietBi)
+                .Where(p =>
+                    p.ThietBiId == maMay &&
+                    p.ThoiGianKetThuc > hienTai)
+                .OrderBy(p => p.ThoiGianBatDau > hienTai ? 1 : 0)
+                .ThenBy(p => p.ThoiGianBatDau)
+                .FirstOrDefault();
+
+            lblTenMay.Text = nutDuocBam.Text;
+
+            if (phien == null)
+            {
+                lblTrangThai.Text = "Trạng thái: Máy trống";
+                lblTrangThai.ForeColor = Color.ForestGreen;
+
+                lblKhachHang.Text = "Khách hàng: --";
+                lblTaiKhoan.Text = "Tài khoản: --";
+                lblGioBatDau.Text = "Giờ bắt đầu: --";
+                lblThoiGian.Text = "Đã chơi: --";
+                lblConLai.Text = "Còn lại: --";
+                lblSoDu.Text = "Số dư: --";
+                lblDonGia.Text = "Đơn giá: --";
+                lblTamTinh.Text = "Tiền tạm tính: --";
+
+                return;
+            }
+
+            if (phien.ThoiGianBatDau > hienTai)
+            {
+                TimeSpan choDenGioBatDau = phien.ThoiGianBatDau - hienTai;
+                double tienDuKien = phien.SoGioChoi * phien.ThietBi.Gia;
+
+                lblTrangThai.Text = "Trạng thái: Đã đặt";
+                lblTrangThai.ForeColor = Color.Goldenrod;
+
+                lblKhachHang.Text = $"Khách hàng: {phien.TaiKhoan.TenTaiKhoan}";
+                lblTaiKhoan.Text = $"Tài khoản: {phien.TaiKhoan.TenTaiKhoan}";
+                lblGioBatDau.Text =
+                    $"Giờ bắt đầu: {phien.ThoiGianBatDau:HH:mm dd/MM/yyyy}";
+                lblThoiGian.Text = $"Đã chơi: Chưa bắt đầu";
+                lblConLai.Text =
+                    $"Bắt đầu sau: {(int)choDenGioBatDau.TotalMinutes} phút";
+                lblSoDu.Text = $"Số dư: {phien.TaiKhoan.SoDu:N0}đ";
+                lblDonGia.Text = $"Đơn giá: {phien.ThietBi.Gia:N0}đ/giờ";
+                lblTamTinh.Text = $"Tiền dự kiến: {tienDuKien:N0}đ";
+
+                return;
+            }
+
+            TimeSpan daChoi = hienTai - phien.ThoiGianBatDau;
+            TimeSpan conLai = phien.ThoiGianKetThuc - hienTai;
+            double tienTamTinh = daChoi.TotalHours * phien.ThietBi.Gia;
+
+            lblTrangThai.Text = "Trạng thái: Đang chơi";
+            lblTrangThai.ForeColor = Color.Firebrick;
+
+            // Model hiện chỉ lưu tên tài khoản, chưa có tên thật khách hàng
+            lblKhachHang.Text = $"Khách hàng: {phien.TaiKhoan.TenTaiKhoan}";
+            lblTaiKhoan.Text = $"Tài khoản: {phien.TaiKhoan.TenTaiKhoan}";
+            lblGioBatDau.Text =
+                $"Giờ bắt đầu: {phien.ThoiGianBatDau:HH:mm dd/MM/yyyy}";
+            lblThoiGian.Text = $"Đã chơi: {(int)daChoi.TotalMinutes} phút";
+            lblConLai.Text = $"Còn lại: {(int)conLai.TotalMinutes} phút";
+            lblSoDu.Text = $"Số dư: {phien.TaiKhoan.SoDu:N0}đ";
+            lblDonGia.Text = $"Đơn giá: {phien.ThietBi.Gia:N0}đ/giờ";
+            lblTamTinh.Text = $"Tiền tạm tính: {tienTamTinh:N0}đ";
+        }
+
+        // Cập nhật màu nút máy dựa trên trạng thái phiên chơi
+        private void CapNhatMauMay()
+        {
+            DateTime hienTai = DateTime.Now;
+
+            using var db = new QLTiemNetDbContext();
+
+            var cacPhienChuaKetThuc = db.PhienChois
+                .Where(p => p.ThoiGianKetThuc > hienTai)
+                .Select(p => new
+                {
+                    p.ThietBiId,
+                    p.ThoiGianBatDau,
+                    p.ThoiGianKetThuc
+                })
+                .ToList();
+
+            foreach (Button nut in cacNutMay)
+            {
+                int maMay = int.Parse(nut.Text.Substring(2));
+
+                bool dangChoi = cacPhienChuaKetThuc.Any(p =>
+                    p.ThietBiId == maMay &&
+                    p.ThoiGianBatDau <= hienTai &&
+                    p.ThoiGianKetThuc > hienTai);
+
+                bool daDatTruoc = cacPhienChuaKetThuc.Any(p =>
+                    p.ThietBiId == maMay &&
+                    p.ThoiGianBatDau > hienTai);
+
+                if (dangChoi)
+                {
+                    nut.BackColor = Color.IndianRed;
+                }
+                else if (daDatTruoc)
+                {
+                    nut.BackColor = Color.Gold;
+                }
+                else
+                {
+                    nut.BackColor = Color.LightGreen;
+                }
+            }
+        }
+        private void BtnLamMoi_Click(object sender, EventArgs e)
+        {
+            CapNhatMauMay();
+        }
         private void flpMayThuong_Paint(object sender, PaintEventArgs e)
         {
 

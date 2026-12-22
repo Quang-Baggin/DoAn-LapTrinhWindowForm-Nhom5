@@ -1,0 +1,282 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using DoAn_LapTrinhWindowForm.DAL;
+using DoAn_LapTrinhWindowForm.DAL.models;
+using DoAn_LapTrinhWindowForm.models;
+using Microsoft.EntityFrameworkCore;
+
+namespace DoAn_LapTrinhWindowForm.DAL
+{
+    public static class DataSeeder
+    {
+        private static void CapNhatPhienDemo(QLTiemNetDbContext context)
+        {
+            DateTime hienTai = DateTime.Now;
+
+            // Khôi phục thời gian ban đầu của hai phiên mẫu cũ.
+            var phienGoc1 = context.PhienChois.FirstOrDefault(p => p.Id == 1);
+            if (phienGoc1 != null)
+            {
+                phienGoc1.ThoiGianBatDau = new DateTime(2026, 12, 1, 8, 0, 0);
+                phienGoc1.ThoiGianKetThuc = new DateTime(2026, 12, 1, 9, 0, 0);
+                phienGoc1.SoGioChoi = 1;
+            }
+
+            var phienGoc2 = context.PhienChois.FirstOrDefault(p => p.Id == 2);
+            if (phienGoc2 != null)
+            {
+                phienGoc2.ThoiGianBatDau = new DateTime(2026, 12, 1, 10, 0, 0);
+                phienGoc2.ThoiGianKetThuc = new DateTime(2026, 12, 1, 12, 0, 0);
+                phienGoc2.SoGioChoi = 2;
+            }
+
+            // Tạo hoặc cập nhật 6 phiên demo trên PC01–PC06.
+            for (int i = 1; i <= 6; i++)
+            {
+                string maDemo = $"DEMO_REALTIME_PC{i:00}";
+
+                var phien = context.PhienChois
+                    .FirstOrDefault(p => p.LicSu == maDemo);
+
+                if (phien == null)
+                {
+                    phien = new PhienChoi();
+                    context.PhienChois.Add(phien);
+                }
+
+                DateTime batDau;
+                DateTime ketThuc;
+
+                if (i <= 3)
+                {
+                    // PC01–PC03: bắt đầu 1, 2, 3 tiếng trước; vẫn còn đang chơi.
+                    batDau = hienTai.AddHours(-i);
+                    ketThuc = hienTai.AddHours(2);
+                }
+                else
+                {
+                    // PC04–PC06: đặt trước 1, 2, 3 tiếng; mỗi phiên dài 2 tiếng.
+                    batDau = hienTai.AddHours(i - 3);
+                    ketThuc = batDau.AddHours(2);
+                }
+
+                phien.LicSu = maDemo;
+                phien.ThoiGianBatDau = batDau;
+                phien.ThoiGianKetThuc = ketThuc;
+                phien.SoGioChoi = (ketThuc - batDau).TotalHours;
+                phien.TaiKhoanId = i;
+                phien.ThietBiId = i;
+            }
+
+            context.SaveChanges();
+        }
+        private static void CapNhatPhienMau(QLTiemNetDbContext context)
+        {
+            DateTime hienTai = DateTime.Now;
+
+            var phienDangChoi = context.PhienChois
+                .FirstOrDefault(p => p.Id == 1);
+
+            var phienDatTruoc = context.PhienChois
+                .FirstOrDefault(p => p.Id == 2);
+
+            if (phienDangChoi != null)
+            {
+                phienDangChoi.ThoiGianBatDau = hienTai.AddHours(-2);
+                phienDangChoi.ThoiGianKetThuc = hienTai.AddHours(1);
+            }
+
+            if (phienDatTruoc != null)
+            {
+                phienDatTruoc.ThoiGianBatDau = hienTai.AddHours(1);
+                phienDatTruoc.ThoiGianKetThuc = hienTai.AddHours(3);
+            }
+
+            context.SaveChanges();
+        }
+        public static void Seed(QLTiemNetDbContext context)
+        {
+            // Neu da co bat ky du lieu nao trong cac bang thi khong seed lai,
+            // tranh them trung du lieu khi mo ung dung nhieu lan.
+            bool daCoDuLieu =
+                context.NhanViens.Any() ||
+                context.TaiKhoans.Any() ||
+                context.ThietBis.Any() ||
+                context.DichVus.Any() ||
+                context.PhienXuLys.Any() ||
+                context.PhienChois.Any() ||
+                context.HoaDons.Any() ||
+                context.ChiTietPhienChois.Any();
+
+            if (daCoDuLieu)
+            {
+                CapNhatPhienDemo(context);
+                return;
+            }
+
+            using var transaction = context.Database.BeginTransaction();
+
+            // 1. NHAN VIEN - 20 ban ghi
+            var tenNhanViens = new[]
+            {
+                "Nguyen Van An", "Tran Thi Binh", "Le Minh Cuong", "Pham Thu Dung",
+                "Hoang Quoc Dat", "Vo Ngoc Ha", "Dang Thanh Huy", "Bui Thi Lan",
+                "Do Minh Long", "Ngo Thao My", "Duong Quoc Nam", "Ly Thanh Nga",
+                "Mai Hoang Phuc", "Trinh Hai Quan", "Phan Kim Sa", "Huynh Duc Tai",
+                "Cao My Uyen", "Ta Van Vinh", "Dinh Bao Yen", "Chau Nhat Minh"
+            };
+
+            var nhanViens = new List<NhanVien>();
+            for (int i = 0; i < 20; i++)
+            {
+                nhanViens.Add(new NhanVien
+                {
+                    TenNhanVien = tenNhanViens[i],
+                    SDT = $"090{1000000 + i:0000000}",
+                    ChucVu = i < 3 ? "Quan ly" : "Nhan vien",
+                    DiaChi = $"So {i + 1}, Duong Mau, TP. Ho Chi Minh"
+                });
+            }
+
+            // 2. TAI KHOAN - 20 ban ghi
+            var taiKhoans = new List<TaiKhoan>();
+            for (int i = 1; i <= 20; i++)
+            {
+                taiKhoans.Add(new TaiKhoan
+                {
+                    TenTaiKhoan = $"khach{i:00}",
+                    MatKhau = "123456",
+                    PhanQuyen = i <= 2 ? "Admin" : "KhachHang",
+                    SoDu = 100000 + (i * 25000),
+                    TrangThai = true
+                });
+            }
+
+            // 3. THIET BI - 20 ban ghi
+            var thietBis = new List<ThietBi>();
+            for (int i = 1; i <= 20; i++)
+            {
+                thietBis.Add(new ThietBi
+                {
+                    TenThietBi = $"May tinh Gaming {i:00}",
+                    Gia = 10000 + (i % 4) * 5000, // Gia su dung moi gio
+                    TrangThai = i % 7 == 0 ? "Bao tri" : "Hoat dong"
+                });
+            }
+
+            // 4. DICH VU - 20 ban ghi
+            string[] tenDichVus =
+            {
+                "Nuoc suoi", "Coca-Cola", "Pepsi", "Tra dao", "Tra sua",
+                "Mi ly", "Xuc xich", "Kho ga", "Banh mi", "Snack khoai tay",
+                "Ca phe", "Nuoc tang luc", "Banh trang", "Com hop", "Nuoc cam",
+                "Sua tuoi", "Mi tron", "Banh quy", "Kem", "Combo an nhe"
+            };
+
+            double[] giaDichVus =
+            {
+                10000, 15000, 15000, 25000, 30000,
+                20000, 15000, 35000, 20000, 18000,
+                22000, 20000, 25000, 35000, 25000,
+                18000, 30000, 16000, 12000, 45000
+            };
+
+            var dichVus = new List<DichVu>();
+            for (int i = 0; i < 20; i++)
+            {
+                dichVus.Add(new DichVu
+                {
+                    TenDichVu = tenDichVus[i],
+                    Gia = giaDichVus[i],
+                    TrangThai = "Hoat dong"
+                });
+            }
+
+            context.NhanViens.AddRange(nhanViens);
+            context.TaiKhoans.AddRange(taiKhoans);
+            context.ThietBis.AddRange(thietBis);
+            context.DichVus.AddRange(dichVus);
+
+            // Luu lan 1 de SQL Server tu sinh Id cho cac bang cha.
+            context.SaveChanges();
+
+            // 5. PHIEN XU LY - 20 ban ghi
+            var phienXuLys = new List<PhienXuLy>();
+            for (int i = 0; i < 20; i++)
+            {
+                phienXuLys.Add(new PhienXuLy
+                {
+                    TaiKhoanId = taiKhoans[i].Id,
+                    NhanVienId = nhanViens[i].Id,
+                    SoTienNap = 50000 + (i % 5) * 50000
+                });
+            }
+
+            // 6. PHIEN CHOI - 20 ban ghi
+            var phienChois = new List<PhienChoi>();
+            DateTime mocThoiGian = new DateTime(2026, 12, 1, 8, 0, 0);
+
+            for (int i = 0; i < 20; i++)
+            {
+                DateTime batDau = mocThoiGian.AddHours(i * 2);
+                double soGio = (i % 4) + 1;
+
+                phienChois.Add(new PhienChoi
+                {
+                    LicSu = $"Lich su phien choi {i + 1}",
+                    SoGioChoi = soGio,
+                    ThoiGianBatDau = batDau,
+                    ThoiGianKetThuc = batDau.AddHours(soGio),
+                    TaiKhoanId = taiKhoans[i].Id,
+                    ThietBiId = thietBis[i].Id
+                });
+            }
+
+            // 7. HOA DON - 20 ban ghi
+            // PhienChoi co collection HoaDon, nen gan hoa don vao phien choi
+            // de EF Core tu quan ly shadow FK theo convention.
+            var hoaDons = new List<HoaDon>();
+            for (int i = 0; i < 20; i++)
+            {
+                hoaDons.Add(new HoaDon
+                {
+                    NhanVienId = nhanViens[i].Id,
+                    TongTien = 50000 + (i + 1) * 15000
+                });
+            }
+
+            for (int i = 0; i < 20; i++)
+            {
+                phienChois[i].HoaDon = new List<HoaDon> { hoaDons[i] };
+            }
+
+            context.PhienXuLys.AddRange(phienXuLys);
+            context.PhienChois.AddRange(phienChois);
+            context.HoaDons.AddRange(hoaDons);
+
+            // Luu lan 2 de tao Id cho PhienChoi truoc khi tao chi tiet.
+            context.SaveChanges();
+
+            // 8. CHI TIET PHIEN CHOI - 20 ban ghi
+            // Model hien tai khong khai bao DichVuId; gan navigation DichVu
+            // de EF Core lien ket bang DichVu theo convention.
+            var chiTiets = new List<ChiTietPhienChoi>();
+            for (int i = 0; i < 20; i++)
+            {
+                chiTiets.Add(new ChiTietPhienChoi
+                {
+                    SoLuong = (i % 3) + 1,
+                    ThoiGianDat = phienChois[i].ThoiGianBatDau.AddMinutes(15),
+                    PhienChoiId = phienChois[i].Id,
+                    DichVu = dichVus[i]
+                });
+            }
+
+            context.ChiTietPhienChois.AddRange(chiTiets);
+            context.SaveChanges();
+            transaction.Commit();
+            CapNhatPhienDemo(context);
+        }
+    }
+}
