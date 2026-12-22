@@ -18,13 +18,24 @@ namespace DoAn_LapTrinhWindowForm
         public frm_PhienChoi()
         {
             InitializeComponent();
+            Load += frm_PhienChoi_Load;
+        }
+
+        private void frm_PhienChoi_Load(object sender, EventArgs e)
+        {
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
+
             cacNutMay = new Button[]
             {
                 btnPC01, btnPC02, btnPC03, btnPC04, btnPC05,
                 btnPC06, btnPC07, btnPC08, btnPC09, btnPC10,
                 btnPC11, btnPC12, btnPC13, btnPC14, btnPC15,
-                btnPC16, btnPC17, btnPC18, btnPC19, btnPC20
+                btnPC16, btnPC17, btnPC18, btnPC19, btnPC20,
+                btnVIP01, btnVIP02, btnVIP03, btnVIP04
             };
+
+            GanMaThietBiChoNut();
 
             foreach (Button nut in cacNutMay)
             {
@@ -33,12 +44,13 @@ namespace DoAn_LapTrinhWindowForm
 
             btnLamMoi.Click += BtnLamMoi_Click;
             CapNhatMauMay();
+
             timerTrangThai = new System.Windows.Forms.Timer();
             timerTrangThai.Interval = 15000;
-            timerTrangThai.Tick += (s, e) => CapNhatMauMay();
+            timerTrangThai.Tick += (s, args) => CapNhatMauMay();
             timerTrangThai.Start();
 
-            FormClosed += (s, e) => timerTrangThai.Dispose();
+            FormClosed += (s, args) => timerTrangThai.Dispose();
         }
 
         //Hiển thị thông tin phiên chơi khi bấm vào nút máy
@@ -47,7 +59,11 @@ namespace DoAn_LapTrinhWindowForm
             Button nutDuocBam = (Button)sender;
 
             // PC01 -> 1, PC02 -> 2, ...
-            int maMay = int.Parse(nutDuocBam.Text.Substring(2));
+            if (nutDuocBam.Tag is not int maMay)
+            {
+                MessageBox.Show($"Không tìm thấy thiết bị cho nút {nutDuocBam.Text}.");
+                return;
+            }
 
             using var db = new QLTiemNetDbContext();
 
@@ -142,7 +158,11 @@ namespace DoAn_LapTrinhWindowForm
 
             foreach (Button nut in cacNutMay)
             {
-                int maMay = int.Parse(nut.Text.Substring(2));
+                if (nut.Tag is not int maMay)
+                {
+                    nut.BackColor = Color.LightGray;
+                    continue;
+                }
 
                 bool dangChoi = cacPhienChuaKetThuc.Any(p =>
                     p.ThietBiId == maMay &&
@@ -165,6 +185,31 @@ namespace DoAn_LapTrinhWindowForm
                 {
                     nut.BackColor = Color.LightGreen;
                 }
+            }
+        }
+
+        private void GanMaThietBiChoNut()
+        {
+            using var db = new QLTiemNetDbContext();
+
+            foreach (Button nut in cacNutMay)
+            {
+                string tenThietBi;
+
+                if (nut.Text.StartsWith("VIP"))
+                {
+                    tenThietBi = nut.Text;
+                }
+                else
+                {
+                    int soMay = int.Parse(nut.Text.Substring(2));
+                    tenThietBi = $"May tinh Gaming {soMay:00}";
+                }
+
+                var thietBi = db.ThietBis
+                    .FirstOrDefault(tb => tb.TenThietBi == tenThietBi);
+
+                nut.Tag = thietBi?.Id;
             }
         }
         private void BtnLamMoi_Click(object sender, EventArgs e)
