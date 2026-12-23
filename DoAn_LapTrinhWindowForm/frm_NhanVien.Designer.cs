@@ -29,7 +29,9 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            textBox3 = new TextBox();
+            cbmChucVu = new ComboBox();
+            textBox4 = new TextBox();
+            label5 = new Label();
             textBox2 = new TextBox();
             textBox1 = new TextBox();
             label4 = new Label();
@@ -40,20 +42,19 @@
             btnAdd = new Button();
             btnAlter = new Button();
             btnDelete = new Button();
-            textBox4 = new TextBox();
-            label5 = new Label();
             txtSearch = new TextBox();
             label6 = new Label();
             btnEnter = new Button();
+            btnRefesh = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(cbmChucVu);
             groupBox1.Controls.Add(textBox4);
             groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(textBox3);
             groupBox1.Controls.Add(textBox2);
             groupBox1.Controls.Add(textBox1);
             groupBox1.Controls.Add(label4);
@@ -66,14 +67,33 @@
             groupBox1.Size = new Size(467, 198);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Thông tin tài khoản";
+            groupBox1.Text = "Thông tin nhân viên";
             // 
-            // textBox3
+            // cbmChucVu
             // 
-            textBox3.Location = new Point(126, 108);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(279, 25);
-            textBox3.TabIndex = 5;
+            cbmChucVu.FormattingEnabled = true;
+            cbmChucVu.Location = new Point(129, 108);
+            cbmChucVu.Name = "cbmChucVu";
+            cbmChucVu.Size = new Size(276, 25);
+            cbmChucVu.TabIndex = 8;
+            // 
+            // textBox4
+            // 
+            textBox4.Location = new Point(126, 146);
+            textBox4.Name = "textBox4";
+            textBox4.Size = new Size(279, 25);
+            textBox4.TabIndex = 7;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9F);
+            label5.ForeColor = Color.Black;
+            label5.Location = new Point(19, 149);
+            label5.Name = "label5";
+            label5.Size = new Size(49, 15);
+            label5.TabIndex = 6;
+            label5.Text = "Địa chỉ: ";
             // 
             // textBox2
             // 
@@ -139,6 +159,7 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(926, 253);
             dataGridView1.TabIndex = 2;
+            dataGridView1.CellClick += dataGridView1_CellClick;
             // 
             // btnAdd
             // 
@@ -153,6 +174,7 @@
             btnAdd.TabIndex = 3;
             btnAdd.Text = "Thêm";
             btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Click += btnAdd_Click;
             // 
             // btnAlter
             // 
@@ -167,6 +189,7 @@
             btnAlter.TabIndex = 4;
             btnAlter.Text = "Sửa";
             btnAlter.UseVisualStyleBackColor = false;
+            btnAlter.Click += btnAlter_Click;
             // 
             // btnDelete
             // 
@@ -181,24 +204,7 @@
             btnDelete.TabIndex = 5;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = false;
-            // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(126, 146);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(279, 25);
-            textBox4.TabIndex = 7;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F);
-            label5.ForeColor = Color.Black;
-            label5.Location = new Point(19, 149);
-            label5.Name = "label5";
-            label5.Size = new Size(49, 15);
-            label5.TabIndex = 6;
-            label5.Text = "Địa chỉ: ";
+            btnDelete.Click += btnDelete_Click;
             // 
             // txtSearch
             // 
@@ -226,12 +232,29 @@
             btnEnter.TabIndex = 10;
             btnEnter.Text = "Nhập";
             btnEnter.UseVisualStyleBackColor = true;
+            btnEnter.Click += btnEnter_Click;
+            // 
+            // btnRefesh
+            // 
+            btnRefesh.BackColor = Color.LightSlateGray;
+            btnRefesh.Cursor = Cursors.Hand;
+            btnRefesh.FlatStyle = FlatStyle.Flat;
+            btnRefesh.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRefesh.ForeColor = SystemColors.ControlLightLight;
+            btnRefesh.Location = new Point(448, 299);
+            btnRefesh.Name = "btnRefesh";
+            btnRefesh.Size = new Size(73, 35);
+            btnRefesh.TabIndex = 11;
+            btnRefesh.Text = "Làm Mới";
+            btnRefesh.UseVisualStyleBackColor = false;
+            btnRefesh.Click += btnRefesh_Click;
             // 
             // frm_NhanVien
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(950, 658);
+            Controls.Add(btnRefesh);
             Controls.Add(btnEnter);
             Controls.Add(txtSearch);
             Controls.Add(label6);
@@ -242,7 +265,8 @@
             Controls.Add(label1);
             Controls.Add(groupBox1);
             Name = "frm_NhanVien";
-            Text = "frm_KhachHang";
+            Text = "Quản lý nhân viên";
+            Load += frm_NhanVien_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
@@ -261,7 +285,6 @@
         private Button btnAdd;
         private Button btnAlter;
         private Button btnDelete;
-        private TextBox textBox3;
         private TextBox textBox2;
         private TextBox textBox1;
         private TextBox textBox4;
@@ -269,5 +292,7 @@
         private TextBox txtSearch;
         private Label label6;
         private Button btnEnter;
+        private ComboBox cbmChucVu;
+        private Button btnRefesh;
     }
 }
