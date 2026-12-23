@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using System.Linq;
 using DoAn_LapTrinhWindowForm.DAL;
 using Microsoft.EntityFrameworkCore;
+using DoAn_LapTrinhWindowForm.UI;
 
 namespace DoAn_LapTrinhWindowForm
 {
@@ -15,12 +16,11 @@ namespace DoAn_LapTrinhWindowForm
     {
         private Button[] cacNutMay;
         private System.Windows.Forms.Timer timerTrangThai;
+        private Button? nutMayDangChon;
         public frm_PhienChoi()
         {
             InitializeComponent();
-            Load += frm_PhienChoi_Load;
         }
-
         private void frm_PhienChoi_Load(object sender, EventArgs e)
         {
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
@@ -42,7 +42,6 @@ namespace DoAn_LapTrinhWindowForm
                 nut.Click += NutMay_Click;
             }
 
-            btnLamMoi.Click += BtnLamMoi_Click;
             CapNhatMauMay();
 
             timerTrangThai = new System.Windows.Forms.Timer();
@@ -64,6 +63,8 @@ namespace DoAn_LapTrinhWindowForm
                 MessageBox.Show($"Không tìm thấy thiết bị cho nút {nutDuocBam.Text}.");
                 return;
             }
+
+            nutMayDangChon = nutDuocBam;
 
             using var db = new QLTiemNetDbContext();
 
@@ -212,13 +213,110 @@ namespace DoAn_LapTrinhWindowForm
                 nut.Tag = thietBi?.Id;
             }
         }
-        private void BtnLamMoi_Click(object sender, EventArgs e)
+        private void btnLamMoi_Click(object sender, EventArgs e)
         {
             CapNhatMauMay();
-        }
-        private void flpMayThuong_Paint(object sender, PaintEventArgs e)
-        {
 
+            if (nutMayDangChon != null)
+            {
+                NutMay_Click(nutMayDangChon, EventArgs.Empty);
+            }
+        }
+
+        private void btnNgatPhien_Click(object sender, EventArgs e)
+        {
+            if (nutMayDangChon == null || nutMayDangChon.Tag is not int maMay)
+            {
+                MessageBox.Show("Hãy chọn một máy trước.");
+                return;
+            }
+
+            DateTime hienTai = DateTime.Now;
+
+            using (var db = new QLTiemNetDbContext())
+            {
+                var phien = db.PhienChois.FirstOrDefault(p =>
+                    p.ThietBiId == maMay &&
+                    p.ThoiGianBatDau <= hienTai &&
+                    p.ThoiGianKetThuc > hienTai);
+
+                if (phien == null)
+                {
+                    MessageBox.Show("Máy này hiện không có phiên đang chơi để ngắt.");
+                    return;
+                }
+
+                DialogResult xacNhan = MessageBox.Show(
+                    $"Bạn có chắc muốn ngắt phiên tại {nutMayDangChon.Text} không?",
+                    "Xác nhận ngắt phiên",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (xacNhan != DialogResult.Yes)
+                    return;
+
+                phien.ThoiGianKetThuc = DateTime.Now;
+                phien.SoGioChoi =
+                    (phien.ThoiGianKetThuc - phien.ThoiGianBatDau).TotalHours;
+
+                db.SaveChanges();
+            }
+
+            CapNhatMauMay();
+            NutMay_Click(nutMayDangChon, EventArgs.Empty);
+        }
+
+        private void btnGiaHan_Click(object sender, EventArgs e)
+        {
+            if (nutMayDangChon == null || nutMayDangChon.Tag is not int maMay)
+            {
+                MessageBox.Show("Hãy chọn một máy trước.");
+                return;
+            }
+
+            Button mayDuocChon = nutMayDangChon;
+            DateTime hienTai = DateTime.Now;
+
+            using (var db = new QLTiemNetDbContext())
+            {
+                var phien = db.PhienChois
+                    .Include(p => p.TaiKhoan)
+                    .Include(p => p.ThietBi)
+                    .FirstOrDefault(p =>
+                        p.ThietBiId == maMay &&
+                        p.ThoiGianBatDau <= hienTai &&
+                        p.ThoiGianKetThuc > hienTai);
+
+                if (phien == null)
+                {
+                    MessageBox.Show("Chỉ có thể gia hạn hoặc nạp tiền cho máy đang chơi.");
+                    return;
+                }
+
+                using (var formGiaHan = new frm_GiaHanPhienChoi())
+                {
+                    if (formGiaHan.ShowDialog(this) != DialogResult.OK)
+                        return;
+
+                    if (formGiaHan.ChonGiaHanTheoGio)
+                    {
+                        double soGioThem = (double)formGiaHan.SoGio;
+
+                        phien.ThoiGianKetThuc =
+                            phien.ThoiGianKetThuc.AddHours(soGioThem);
+                        phien.SoGioChoi += soGioThem;
+                    }
+                    else
+                    {
+                        phien.TaiKhoan.SoDu += (double)formGiaHan.SoTien;
+                    }
+
+                    db.SaveChanges();
+                }
+            }
+
+            CapNhatMauMay();
+            NutMay_Click(mayDuocChon, EventArgs.Empty);
         }
     }
 }

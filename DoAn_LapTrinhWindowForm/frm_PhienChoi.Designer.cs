@@ -460,6 +460,7 @@
             btnLamMoi.TabIndex = 10;
             btnLamMoi.Text = "LÀM MỚI";
             btnLamMoi.UseVisualStyleBackColor = false;
+            btnLamMoi.Click += btnLamMoi_Click;
             // 
             // btnNgatPhien
             // 
@@ -472,6 +473,7 @@
             btnNgatPhien.TabIndex = 4;
             btnNgatPhien.Text = "NGẮT PHIÊN";
             btnNgatPhien.UseVisualStyleBackColor = false;
+            btnNgatPhien.Click += btnNgatPhien_Click;
             // 
             // btnGiaHan
             // 
@@ -484,6 +486,7 @@
             btnGiaHan.TabIndex = 4;
             btnGiaHan.Text = "GIA HẠN";
             btnGiaHan.UseVisualStyleBackColor = false;
+            btnGiaHan.Click += btnGiaHan_Click;
             // 
             // lblTamTinh
             // 
@@ -630,6 +633,7 @@
             MaximizeBox = false;
             Name = "frm_PhienChoi";
             Text = "frm_PhienChoi";
+            Load += frm_PhienChoi_Load;
             grpDanhSachMay.ResumeLayout(false);
             grpDanhSachMay.PerformLayout();
             flpMayVIP.ResumeLayout(false);
