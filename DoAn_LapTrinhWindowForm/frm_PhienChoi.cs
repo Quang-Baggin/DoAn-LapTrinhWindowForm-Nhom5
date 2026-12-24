@@ -32,7 +32,14 @@ namespace DoAn_LapTrinhWindowForm
                 btnPC06, btnPC07, btnPC08, btnPC09, btnPC10,
                 btnPC11, btnPC12, btnPC13, btnPC14, btnPC15,
                 btnPC16, btnPC17, btnPC18, btnPC19, btnPC20,
-                btnVIP01, btnVIP02, btnVIP03, btnVIP04
+
+                btnPC21, btnPC22, btnPC23, btnPC24, btnPC25,
+                btnPC26, btnPC27, btnPC28, btnPC29, btnPC30,
+                btnPC31, btnPC32, btnPC33, btnPC34, btnPC35,
+                btnPC36, btnPC37, btnPC38, btnPC39, btnPC40,
+
+                btnVIP01, btnVIP02, btnVIP03, btnVIP04,
+                btnVIP05, btnVIP06, btnVIP07, btnVIP08
             };
 
             GanMaThietBiChoNut();

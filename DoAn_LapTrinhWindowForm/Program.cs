@@ -14,13 +14,21 @@ namespace DoAn_LapTrinhWindowForm
             ApplicationConfiguration.Initialize();
 
             // Khoi tao database va them du lieu mau
-            using (var db = new QLTiemNetDbContext())
+            try
             {
-                // Cap nhat database theo cac migration hien co
+                using var db = new QLTiemNetDbContext();
                 db.Database.Migrate();
-
-                // Them du lieu mau neu database chua co du lieu
                 DataSeeder.Seed(db);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Không thể khởi tạo cơ sở dữ liệu QLTiemNet.\n" +
+                    ex.GetBaseException().Message,
+                    "Lỗi khởi động",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
             }
 
             // Mo giao dien chinh

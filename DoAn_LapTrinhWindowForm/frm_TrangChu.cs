@@ -13,6 +13,12 @@ namespace DoAn_LapTrinhWindowForm
         // Mở form con, không mở trùng nếu form đó đã mở
         private void MoFormCon(Form f)
         {
+            foreach (Form formCu in pnlContent.Controls.OfType<Form>().ToArray())
+            {
+                formCu.Close();
+                formCu.Dispose();
+            }
+
             f.TopLevel = false;
             f.FormBorderStyle = FormBorderStyle.None;
             f.Dock = DockStyle.Fill;
