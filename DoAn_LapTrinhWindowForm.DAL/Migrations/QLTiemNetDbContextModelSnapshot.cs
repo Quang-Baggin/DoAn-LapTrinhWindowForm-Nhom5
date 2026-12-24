@@ -234,6 +234,9 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<decimal?>("LuongCoBan")
+                        .HasColumnType("decimal(18,0)");
+
                     b.Property<string>("SDT")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

@@ -1,34 +1,46 @@
-﻿using DoAn_LapTrinhWindowForm.BLL;
+﻿using ClosedXML.Excel;
+using DoAn_LapTrinhWindowForm.BLL;
 using DoAn_LapTrinhWindowForm.models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+using System.Diagnostics;
 
 namespace DoAn_LapTrinhWindowForm
 {
     public partial class frm_NhanVien : Form
     {
         private readonly NhanVienBLL bll = new NhanVienBLL();
-        private int? idDangChon = null;
+        private int? idDangChon = null;   // Id của nhân viên đang được chọn trong bảng
+
         public frm_NhanVien()
         {
             InitializeComponent();
+
+            this.Text = "Quản lý nhân viên";
+            groupBox1.Text = "Thông tin nhân viên";
+
             CauHinhChucVu();
             CauHinhBang();
+
+            // Gắn sự kiện (Designer chưa gắn nên không bị chạy 2 lần)
+            this.Load += frm_NhanVien_Load;
+            btnAdd.Click += btnAdd_Click;
+            btnAlter.Click += btnAlter_Click;
+            btnDelete.Click += btnDelete_Click;
+            btnRefesh.Click += btnRefesh_Click;
+            btnXuatExcel.Click += btnXuatExcel_Click_1;
+            btnEnter.Click += btnEnter_Click;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            dataGridView1.CellClick += dataGridView1_CellClick;
         }
 
-        private void frm_NhanVien_Load(object sender, EventArgs e)
+        private void frm_NhanVien_Load(object? sender, EventArgs e)
         {
             TaiDanhSach();
         }
+
         // ---------- Cấu hình ô chọn chức vụ ----------
         private void CauHinhChucVu()
         {
-            cbmChucVu.DropDownStyle = ComboBoxStyle.DropDownList;   // chỉ cho chọn, không cho gõ
+            cbmChucVu.DropDownStyle = ComboBoxStyle.DropDownList;
             cbmChucVu.Items.Clear();
             // Sửa danh sách này theo đúng đề bài của bạn
             cbmChucVu.Items.AddRange(new object[] { "Quản lý", "Thu ngân", "Phục vụ", "Kỹ thuật" });
@@ -47,15 +59,23 @@ namespace DoAn_LapTrinhWindowForm
             dataGridView1.Columns.Clear();
 
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
-            { Name = "colId", HeaderText = "Mã", DataPropertyName = "Id", FillWeight = 15 });
+            { Name = "colId", HeaderText = "Mã", DataPropertyName = "Id", FillWeight = 12 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
-            { Name = "colTen", HeaderText = "Tên nhân viên", DataPropertyName = "TenNhanVien", FillWeight = 40 });
+            { Name = "colTen", HeaderText = "Tên nhân viên", DataPropertyName = "TenNhanVien", FillWeight = 35 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
-            { Name = "colSDT", HeaderText = "Số điện thoại", DataPropertyName = "SDT", FillWeight = 25 });
+            { Name = "colSDT", HeaderText = "Số điện thoại", DataPropertyName = "SDT", FillWeight = 22 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
-            { Name = "colChucVu", HeaderText = "Chức vụ", DataPropertyName = "ChucVu", FillWeight = 25 });
+            { Name = "colChucVu", HeaderText = "Chức vụ", DataPropertyName = "ChucVu", FillWeight = 20 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
-            { Name = "colDiaChi", HeaderText = "Địa chỉ", DataPropertyName = "DiaChi", FillWeight = 40 });
+            { Name = "colDiaChi", HeaderText = "Địa chỉ", DataPropertyName = "DiaChi", FillWeight = 35 });
+            dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "colLuong",
+                HeaderText = "Lương cơ bản",
+                DataPropertyName = "LuongCoBan",
+                FillWeight = 25,
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "N0" }
+            });
         }
 
         // ---------- Tải danh sách (có lọc theo ô tìm kiếm) ----------
@@ -84,26 +104,32 @@ namespace DoAn_LapTrinhWindowForm
                 BaoLoi(ex);
             }
         }
+
         // ---------- Đọc dữ liệu từ các ô nhập ----------
         private NhanVien LayTuForm()
         {
+            // Nếu người dùng nhập chữ thay vì số thì gán -1 để BLL báo lỗi
+            decimal luong = decimal.TryParse(txtLuong.Text.Trim(), out var l) ? l : -1;
+
             return new NhanVien
             {
-                TenNhanVien = textBox1.Text.Trim(),
-                SDT = textBox2.Text.Trim(),
+                TenNhanVien = txtTen.Text.Trim(),
+                SDT = txtSDT.Text.Trim(),
                 ChucVu = cbmChucVu.SelectedItem?.ToString() ?? "",
-                DiaChi = textBox4.Text.Trim()
+                DiaChi = txtDiaChi.Text.Trim(),
+                LuongCoBan = luong
             };
         }
 
         private void LamMoiForm()
         {
-            textBox1.Clear();
-            textBox2.Clear();
+            txtTen.Clear();
+            txtSDT.Clear();
             cbmChucVu.SelectedIndex = -1;
-            textBox4.Clear();
+            txtDiaChi.Clear();
+            txtLuong.Clear();
             idDangChon = null;
-            textBox1.Focus();
+            txtTen.Focus();
         }
 
         private void BaoLoi(Exception ex)
@@ -112,7 +138,8 @@ namespace DoAn_LapTrinhWindowForm
             MessageBox.Show(noiDung, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        // ---------- Thêm ----------
+        private void btnAdd_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -127,7 +154,8 @@ namespace DoAn_LapTrinhWindowForm
             }
         }
 
-        private void btnAlter_Click(object sender, EventArgs e)
+        // ---------- Sửa ----------
+        private void btnAlter_Click(object? sender, EventArgs e)
         {
             if (idDangChon == null)
             {
@@ -150,9 +178,9 @@ namespace DoAn_LapTrinhWindowForm
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        // ---------- Xóa ----------
+        private void btnDelete_Click(object? sender, EventArgs e)
         {
-
             if (idDangChon == null)
             {
                 MessageBox.Show("Hãy chọn một nhân viên trong bảng để xóa!");
@@ -180,31 +208,77 @@ namespace DoAn_LapTrinhWindowForm
             }
         }
 
-        private void btnEnter_Click(object sender, EventArgs e)
+        // ---------- Làm mới ----------
+        private void btnRefesh_Click(object? sender, EventArgs e)
+        {
+            LamMoiForm();
+            txtSearch.Clear();     // xóa từ khóa tìm kiếm (bảng tự tải lại đầy đủ)
+            TaiDanhSach();
+        }
+
+        // ---------- Tìm kiếm ----------
+        private void btnEnter_Click(object? sender, EventArgs e)
         {
             TaiDanhSach();
         }
 
-        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void txtSearch_TextChanged(object? sender, EventArgs e)
+        {
+            TaiDanhSach();   // vừa gõ vừa lọc
+        }
+
+        // ---------- Bấm vào dòng trong bảng thì hiện lên ô nhập ----------
+        private void dataGridView1_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
             if (dataGridView1.Rows[e.RowIndex].DataBoundItem is NhanVien nv)
             {
                 idDangChon = nv.Id;
-                textBox1.Text = nv.TenNhanVien;
-                textBox2.Text = nv.SDT;
+                txtTen.Text = nv.TenNhanVien;
+                txtSDT.Text = nv.SDT;
                 cbmChucVu.SelectedIndex = cbmChucVu.FindStringExact(nv.ChucVu);
-                textBox4.Text = nv.DiaChi;
+                txtDiaChi.Text = nv.DiaChi;
+                txtLuong.Text = (nv.LuongCoBan ?? 0).ToString("0");
             }
         }
 
-        private void btnRefesh_Click(object sender, EventArgs e)
+        // ---------- Xuất bảng lương ra Excel ----------
+        private void btnXuatExcel_Click_1(object? sender, EventArgs e)
         {
-            LamMoiForm();
-            txtSearch.Clear();     // xóa từ khóa tìm kiếm
-            TaiDanhSach();         // tải lại đầy đủ danh sách
-            dataGridView1.ClearSelection();
+            try
+            {
+                var ds = bll.GetList();
+                if (ds.Count == 0)
+                {
+                    MessageBox.Show("Không có nhân viên nào để xuất!");
+                    return;
+                }
+
+                using var hopLuu = new SaveFileDialog
+                {
+                    Filter = "Excel (*.xlsx)|*.xlsx",
+                    FileName = $"BangLuong_{DateTime.Now:yyyyMMdd}.xlsx"
+                };
+                if (hopLuu.ShowDialog() != DialogResult.OK) return;
+
+                ExcelNhanVien.XuatBangLuong(ds, hopLuu.FileName);   // việc tạo Excel nằm bên file riêng
+
+                var hoi = MessageBox.Show("Xuất file thành công! Bạn có muốn mở file ngay không?",
+                                          "Thành công", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                if (hoi == DialogResult.Yes)
+                    Process.Start(new ProcessStartInfo(hopLuu.FileName) { UseShellExecute = true });
+            }
+            catch (IOException)
+            {
+                MessageBox.Show("Không ghi được file. Nếu file đang mở trong Excel thì hãy đóng lại rồi thử lại!");
+            }
+            catch (Exception ex)
+            {
+                BaoLoi(ex);
+            }
         }
+
+       
     }
 }

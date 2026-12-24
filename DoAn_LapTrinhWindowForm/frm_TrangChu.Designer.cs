@@ -69,17 +69,15 @@
             pnlSidebar.Controls.Add(label1);
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
-            pnlSidebar.Margin = new Padding(3, 4, 3, 4);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(263, 840);
+            pnlSidebar.Size = new Size(230, 630);
             pnlSidebar.TabIndex = 0;
             // 
             // btnBC
             // 
-            btnBC.Location = new Point(43, 760);
-            btnBC.Margin = new Padding(3, 4, 3, 4);
+            btnBC.Location = new Point(38, 570);
             btnBC.Name = "btnBC";
-            btnBC.Size = new Size(165, 54);
+            btnBC.Size = new Size(144, 40);
             btnBC.TabIndex = 5;
             btnBC.Text = "Báo cáo và thống kê";
             btnBC.UseVisualStyleBackColor = true;
@@ -87,10 +85,9 @@
             // 
             // btnFood
             // 
-            btnFood.Location = new Point(43, 634);
-            btnFood.Margin = new Padding(3, 4, 3, 4);
+            btnFood.Location = new Point(38, 476);
             btnFood.Name = "btnFood";
-            btnFood.Size = new Size(165, 54);
+            btnFood.Size = new Size(144, 40);
             btnFood.TabIndex = 4;
             btnFood.Text = "Quản lý đồ ăn";
             btnFood.UseVisualStyleBackColor = true;
@@ -98,10 +95,9 @@
             // 
             // btnPhien
             // 
-            btnPhien.Location = new Point(43, 514);
-            btnPhien.Margin = new Padding(3, 4, 3, 4);
+            btnPhien.Location = new Point(38, 386);
             btnPhien.Name = "btnPhien";
-            btnPhien.Size = new Size(165, 54);
+            btnPhien.Size = new Size(144, 40);
             btnPhien.TabIndex = 3;
             btnPhien.Text = "Quản lý phiên chơi";
             btnPhien.UseVisualStyleBackColor = true;
@@ -109,21 +105,19 @@
             // 
             // btnKH
             // 
-            btnKH.Location = new Point(43, 378);
-            btnKH.Margin = new Padding(3, 4, 3, 4);
+            btnKH.Location = new Point(38, 284);
             btnKH.Name = "btnKH";
-            btnKH.Size = new Size(165, 54);
+            btnKH.Size = new Size(144, 40);
             btnKH.TabIndex = 2;
-            btnKH.Text = "Quản lý khách hàng";
+            btnKH.Text = "Quản lý nhân viên";
             btnKH.UseVisualStyleBackColor = true;
             btnKH.Click += btnKH_Click;
             // 
             // btnMap
             // 
-            btnMap.Location = new Point(43, 248);
-            btnMap.Margin = new Padding(3, 4, 3, 4);
+            btnMap.Location = new Point(38, 186);
             btnMap.Name = "btnMap";
-            btnMap.Size = new Size(165, 54);
+            btnMap.Size = new Size(144, 40);
             btnMap.TabIndex = 2;
             btnMap.Text = "Sơ đồ máy";
             btnMap.UseVisualStyleBackColor = true;
@@ -131,10 +125,9 @@
             // 
             // btnMain
             // 
-            btnMain.Location = new Point(43, 122);
-            btnMain.Margin = new Padding(3, 4, 3, 4);
+            btnMain.Location = new Point(38, 92);
             btnMain.Name = "btnMain";
-            btnMain.Size = new Size(165, 54);
+            btnMain.Size = new Size(144, 40);
             btnMain.TabIndex = 1;
             btnMain.Text = "Trang Chủ";
             btnMain.UseVisualStyleBackColor = true;
@@ -144,9 +137,9 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = SystemColors.ControlLightLight;
-            label1.Location = new Point(30, 28);
+            label1.Location = new Point(26, 21);
             label1.Name = "label1";
-            label1.Size = new Size(211, 37);
+            label1.Size = new Size(166, 30);
             label1.TabIndex = 0;
             label1.Text = "NET MANAGER";
             // 
@@ -155,10 +148,9 @@
             pnlRight.Controls.Add(pnlContent);
             pnlRight.Controls.Add(pnlHeader);
             pnlRight.Dock = DockStyle.Fill;
-            pnlRight.Location = new Point(263, 0);
-            pnlRight.Margin = new Padding(3, 4, 3, 4);
+            pnlRight.Location = new Point(230, 0);
             pnlRight.Name = "pnlRight";
-            pnlRight.Size = new Size(1049, 840);
+            pnlRight.Size = new Size(918, 630);
             pnlRight.TabIndex = 1;
             // 
             // pnlContent
@@ -172,19 +164,18 @@
             pnlContent.Controls.Add(pictureBox2);
             pnlContent.Controls.Add(pictureBox1);
             pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Location = new Point(0, 118);
-            pnlContent.Margin = new Padding(3, 4, 3, 4);
+            pnlContent.Location = new Point(0, 88);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1049, 722);
+            pnlContent.Size = new Size(918, 542);
             pnlContent.TabIndex = 1;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(650, 394);
+            label5.Location = new Point(569, 296);
             label5.Name = "label5";
-            label5.Size = new Size(383, 31);
+            label5.Size = new Size(298, 25);
             label5.TabIndex = 4;
             label5.Text = "DỊCH VỤ CHUYÊN NGHIỆP";
             // 
@@ -192,9 +183,9 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(357, 238);
+            label4.Location = new Point(312, 178);
             label4.Name = "label4";
-            label4.Size = new Size(333, 31);
+            label4.Size = new Size(258, 25);
             label4.TabIndex = 4;
             label4.Text = "KHÔNG GIAN HIỆN ĐẠI";
             // 
@@ -202,19 +193,18 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(86, 116);
+            label3.Location = new Point(75, 87);
             label3.Name = "label3";
-            label3.Size = new Size(297, 31);
+            label3.Size = new Size(234, 25);
             label3.TabIndex = 3;
             label3.Text = "CẤU HÌNH MẠNH MẼ";
             // 
             // pictureBox3
             // 
             pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.Location = new Point(594, 422);
-            pictureBox3.Margin = new Padding(3, 4, 3, 4);
+            pictureBox3.Location = new Point(520, 316);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(425, 254);
+            pictureBox3.Size = new Size(372, 190);
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 2;
             pictureBox3.TabStop = false;
@@ -222,10 +212,9 @@
             // pictureBox2
             // 
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(334, 262);
-            pictureBox2.Margin = new Padding(3, 4, 3, 4);
+            pictureBox2.Location = new Point(292, 196);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(374, 242);
+            pictureBox2.Size = new Size(327, 182);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 1;
             pictureBox2.TabStop = false;
@@ -233,10 +222,9 @@
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(50, 140);
-            pictureBox1.Margin = new Padding(3, 4, 3, 4);
+            pictureBox1.Location = new Point(44, 105);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(366, 200);
+            pictureBox1.Size = new Size(320, 150);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
@@ -248,18 +236,17 @@
             pnlHeader.Controls.Add(label2);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1049, 118);
+            pnlHeader.Size = new Size(918, 88);
             pnlHeader.TabIndex = 0;
             // 
             // lblDate
             // 
             lblDate.AutoSize = true;
             lblDate.ForeColor = Color.FromArgb(224, 224, 224);
-            lblDate.Location = new Point(27, 82);
+            lblDate.Location = new Point(24, 62);
             lblDate.Name = "lblDate";
-            lblDate.Size = new Size(119, 20);
+            lblDate.Size = new Size(96, 15);
             lblDate.TabIndex = 1;
             lblDate.Text = "Ngày tháng năm";
             // 
@@ -268,22 +255,21 @@
             label2.AutoSize = true;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(224, 224, 224);
-            label2.Location = new Point(7, 28);
+            label2.Location = new Point(6, 21);
             label2.Name = "label2";
-            label2.Size = new Size(332, 52);
+            label2.Size = new Size(265, 39);
             label2.TabIndex = 0;
             label2.Text = "Hello Manager!";
             // 
             // frm_TrangChu
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(1312, 840);
+            ClientSize = new Size(1148, 630);
             Controls.Add(pnlRight);
             Controls.Add(pnlSidebar);
-            Margin = new Padding(3, 4, 3, 4);
-            MinimumSize = new Size(1253, 814);
+            MinimumSize = new Size(1098, 620);
             Name = "frm_TrangChu";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "NET MANAGER";

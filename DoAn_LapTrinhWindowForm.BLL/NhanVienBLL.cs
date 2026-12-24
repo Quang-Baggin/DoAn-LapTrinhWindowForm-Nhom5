@@ -3,6 +3,7 @@ using DoAn_LapTrinhWindowForm.DAL.models;
 using DoAn_LapTrinhWindowForm.models;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace DoAn_LapTrinhWindowForm.BLL
@@ -12,6 +13,7 @@ namespace DoAn_LapTrinhWindowForm.BLL
         public NhanVienBLL() : base(new TemplateDAL<NhanVien>(() => new QLTiemNetDbContext()))
         {
         }
+
         protected override void Validate(NhanVien nhanVien)
         {
             base.Validate(nhanVien);
@@ -33,6 +35,9 @@ namespace DoAn_LapTrinhWindowForm.BLL
 
             if (string.IsNullOrWhiteSpace(nhanVien.DiaChi))
                 throw new Exception("Địa chỉ không được trống!");
+
+            if ((nhanVien.LuongCoBan ?? 0) <= 0)
+                throw new Exception("Lương cơ bản phải là số lớn hơn 0!");
         }
     }
 }
