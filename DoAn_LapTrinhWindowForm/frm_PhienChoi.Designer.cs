@@ -75,10 +75,10 @@
             btnPC33 = new Button();
             btnPC34 = new Button();
             btnPC35 = new Button();
-            btnPC39 = new Button();
             btnPC36 = new Button();
             btnPC37 = new Button();
             btnPC38 = new Button();
+            btnPC39 = new Button();
             btnPC40 = new Button();
             lblMayVIP = new Label();
             lblMayThuong = new Label();
@@ -666,17 +666,6 @@
             btnPC35.Text = "PC35";
             btnPC35.UseVisualStyleBackColor = false;
             // 
-            // btnPC39
-            // 
-            btnPC39.BackColor = Color.LightGreen;
-            btnPC39.Font = new Font("Segoe UI", 11F);
-            btnPC39.Location = new Point(591, 395);
-            btnPC39.Name = "btnPC39";
-            btnPC39.Size = new Size(190, 50);
-            btnPC39.TabIndex = 0;
-            btnPC39.Text = "PC39";
-            btnPC39.UseVisualStyleBackColor = false;
-            // 
             // btnPC36
             // 
             btnPC36.BackColor = Color.LightGreen;
@@ -709,6 +698,17 @@
             btnPC38.TabIndex = 0;
             btnPC38.Text = "PC38";
             btnPC38.UseVisualStyleBackColor = false;
+            // 
+            // btnPC39
+            // 
+            btnPC39.BackColor = Color.LightGreen;
+            btnPC39.Font = new Font("Segoe UI", 11F);
+            btnPC39.Location = new Point(591, 395);
+            btnPC39.Name = "btnPC39";
+            btnPC39.Size = new Size(190, 50);
+            btnPC39.TabIndex = 0;
+            btnPC39.Text = "PC39";
+            btnPC39.UseVisualStyleBackColor = false;
             // 
             // btnPC40
             // 
@@ -782,7 +782,7 @@
             btnNgatPhien.BackColor = Color.IndianRed;
             btnNgatPhien.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             btnNgatPhien.ForeColor = Color.White;
-            btnNgatPhien.Location = new Point(286, 662);
+            btnNgatPhien.Location = new Point(264, 662);
             btnNgatPhien.Name = "btnNgatPhien";
             btnNgatPhien.Size = new Size(173, 62);
             btnNgatPhien.TabIndex = 4;
