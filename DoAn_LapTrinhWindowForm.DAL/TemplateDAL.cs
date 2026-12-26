@@ -1,4 +1,7 @@
-﻿namespace DoAn_LapTrinhWindowForm.DAL
+﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
+
+namespace DoAn_LapTrinhWindowForm.DAL
 {
     public class TemplateDAL<T>where T:class
     {
@@ -69,6 +72,34 @@
             using var db = taoCSDL();
 
             return db.Set<T>().Find(id) != null;
+        }
+        // Lấy danh sách có điều kiện lọc và nạp kèm bảng liên quan (Include)
+        // Ví dụ: GetList(p => p.TaiKhoanId == 5, "NhanVien")
+        public List<T> GetList(Expression<Func<T, bool>> dieuKien, params string[] bangLienQuan)
+        {
+            using (var db = taoCSDL())
+            {
+                IQueryable<T> truyVan = db.Set<T>();
+                foreach (var ten in bangLienQuan)
+                    truyVan = truyVan.Include(ten);
+
+                return truyVan.Where(dieuKien).ToList();
+            }
+        }
+
+        // Sửa một bản ghi (theo id) và thêm một bản ghi ở bảng khác trong CÙNG một lần lưu
+        public void SuaVaThem<TKhac>(int id, Action<T> hanhDongSua, TKhac banGhiMoi) where TKhac : class
+        {
+            using (var db = taoCSDL())
+            {
+                T? entity = db.Set<T>().Find(id);
+                if (entity == null)
+                    throw new Exception("Không tìm thấy đối tượng để cập nhật.");
+
+                hanhDongSua(entity);
+                db.Set<TKhac>().Add(banGhiMoi);
+                db.SaveChanges();   // một lần lưu duy nhất nên hoặc cả hai cùng thành công, hoặc cả hai cùng không lưu
+            }
         }
     }
 }

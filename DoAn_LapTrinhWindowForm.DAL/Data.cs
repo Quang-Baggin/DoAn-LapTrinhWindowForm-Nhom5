@@ -14,35 +14,55 @@ namespace DoAn_LapTrinhWindowForm.DAL
         private static void CapNhatPhienDemo(QLTiemNetDbContext context)
         {
             DateTime hienTai = DateTime.Now;
+            var danhSachMay = context.ThietBis.ToList();
 
-            // Khôi phục thời gian ban đầu của hai phiên mẫu cũ.
-            var phienGoc1 = context.PhienChois.FirstOrDefault(p => p.Id == 1);
-            if (phienGoc1 != null)
+            // Tạo đủ máy trước khi cập nhật phiên.
+            for (int i = 1; i <= 40; i++)
             {
-                phienGoc1.ThoiGianBatDau = new DateTime(2026, 12, 1, 8, 0, 0);
-                phienGoc1.ThoiGianKetThuc = new DateTime(2026, 12, 1, 9, 0, 0);
-                phienGoc1.SoGioChoi = 1;
+                string tenMay = $"May tinh Gaming {i:00}";
+                if (!danhSachMay.Any(tb => tb.TenThietBi == tenMay))
+                {
+                    var may = new ThietBi
+                    {
+                        TenThietBi = tenMay,
+                        Gia = 10000 + (i % 4) * 5000,
+                        TrangThai = "Hoat dong"
+                    };
+                    context.ThietBis.Add(may);
+                    danhSachMay.Add(may);
+                }
             }
 
-            var phienGoc2 = context.PhienChois.FirstOrDefault(p => p.Id == 2);
-            if (phienGoc2 != null)
+            for (int i = 1; i <= 8; i++)
             {
-                phienGoc2.ThoiGianBatDau = new DateTime(2026, 12, 1, 10, 0, 0);
-                phienGoc2.ThoiGianKetThuc = new DateTime(2026, 12, 1, 12, 0, 0);
-                phienGoc2.SoGioChoi = 2;
+                string tenMayVip = $"VIP{i:00}";
+                if (!danhSachMay.Any(tb => tb.TenThietBi == tenMayVip))
+                {
+                    var may = new ThietBi
+                    {
+                        TenThietBi = tenMayVip,
+                        Gia = 30000,
+                        TrangThai = "Hoat dong"
+                    };
+                    context.ThietBis.Add(may);
+                    danhSachMay.Add(may);
+                }
             }
+            context.SaveChanges();
+            var danhSachTaiKhoan = context.TaiKhoans.ToList();
+            var cacPhienDemo = context.PhienChois
+                .Where(p => p.LicSu.StartsWith("DEMO_REALTIME_PC"))
+                .ToList();
 
-            
-            int[] mayDangChoi = { 1, 2, 3, 4, 15, 16, 20 };
-            int[] mayDaDat = { 9, 13, 14, 18 };
+            int[] mayDangChoi = { 1, 2, 3, 4, 15, 16, 20, 21, 22, 30, 33, 34, 35, 38 };
+            int[] mayDaDat = { 9, 13, 14, 18, 23, 27, 28, 31 };
 
             // Cập nhật dữ liệu phiên chơi mẫu cho các máy tính demo.
-            for (int i = 1; i <= 20; i++)
+            for (int i = 1; i <= 40; i++)
             {
                 string maDemo = $"DEMO_REALTIME_PC{i:00}";
 
-                var phien = context.PhienChois
-                    .FirstOrDefault(p => p.LicSu == maDemo);
+                var phien = cacPhienDemo.FirstOrDefault(p => p.LicSu == maDemo);
 
                 bool dangChoi = mayDangChoi.Contains(i);
                 bool daDat = mayDaDat.Contains(i);
@@ -85,12 +105,25 @@ namespace DoAn_LapTrinhWindowForm.DAL
                     ketThuc = batDau.AddHours(2);
                 }
 
+                // Số máy trên nút có thể khác ID trong database.
+                string tenThietBi = $"May tinh Gaming {i:00}";
+                int soTaiKhoan = i switch
+                {
+                    21 => 5, 22 => 6, 30 => 10, 33 => 11,
+                    34 => 12, 35 => 17, 38 => 19,
+                    23 => 1, 27 => 2, 28 => 3, 31 => 4,
+                    _ => i
+                };
+                string tenTaiKhoan = $"khach{soTaiKhoan:00}";
+                var thietBi = danhSachMay.First(tb => tb.TenThietBi == tenThietBi);
+                var taiKhoan = danhSachTaiKhoan.First(tk => tk.TenTaiKhoan == tenTaiKhoan);
+
                 phien.LicSu = maDemo;
                 phien.ThoiGianBatDau = batDau;
                 phien.ThoiGianKetThuc = ketThuc;
                 phien.SoGioChoi = (ketThuc - batDau).TotalHours;
-                phien.TaiKhoanId = i;
-                phien.ThietBiId = i;
+                phien.TaiKhoanId = taiKhoan.Id;
+                phien.ThietBiId = thietBi.Id;
             }
 
             // Tạo thêm 4 máy VIP nếu chưa tồn tại.
@@ -114,30 +147,6 @@ namespace DoAn_LapTrinhWindowForm.DAL
             context.SaveChanges();
             CapNhatPhienVip(context);
         }
-        private static void CapNhatPhienMau(QLTiemNetDbContext context)
-        {
-            DateTime hienTai = DateTime.Now;
-
-            var phienDangChoi = context.PhienChois
-                .FirstOrDefault(p => p.Id == 1);
-
-            var phienDatTruoc = context.PhienChois
-                .FirstOrDefault(p => p.Id == 2);
-
-            if (phienDangChoi != null)
-            {
-                phienDangChoi.ThoiGianBatDau = hienTai.AddHours(-2);
-                phienDangChoi.ThoiGianKetThuc = hienTai.AddHours(1);
-            }
-
-            if (phienDatTruoc != null)
-            {
-                phienDatTruoc.ThoiGianBatDau = hienTai.AddHours(1);
-                phienDatTruoc.ThoiGianKetThuc = hienTai.AddHours(3);
-            }
-
-            context.SaveChanges();
-        }
 
         private static void CapNhatPhienVip(QLTiemNetDbContext context)
         {
@@ -149,7 +158,7 @@ namespace DoAn_LapTrinhWindowForm.DAL
                 {
                     TenMay = "VIP01",
                     MaDemo = "DEMO_REALTIME_VIP01",
-                    TaiKhoanId = 7,
+                    SoTaiKhoan = 7,
                     BatDau = hienTai.AddHours(-2),
                     SoGio = 3.0
                 },
@@ -157,7 +166,7 @@ namespace DoAn_LapTrinhWindowForm.DAL
                 {
                     TenMay = "VIP02",
                     MaDemo = "DEMO_REALTIME_VIP02",
-                    TaiKhoanId = 8,
+                    SoTaiKhoan = 8,
                     BatDau = hienTai.AddHours(-1),
                     SoGio = 3.0
                 },
@@ -165,10 +174,27 @@ namespace DoAn_LapTrinhWindowForm.DAL
                 {
                     TenMay = "VIP04",
                     MaDemo = "DEMO_REALTIME_VIP04",
-                    TaiKhoanId = 9,
+                    SoTaiKhoan = 9,
                     BatDau = hienTai.AddHours(1),
                     SoGio = 2.0
+                },
+                new
+                {
+                    TenMay = "VIP06",
+                    MaDemo = "DEMO_REALTIME_VIP06",
+                    SoTaiKhoan = 18,
+                    BatDau = hienTai.AddHours(-2),
+                    SoGio = 3.0
+                },
+                new
+                {
+                    TenMay = "VIP08",
+                    MaDemo = "DEMO_REALTIME_VIP08",
+                    SoTaiKhoan = 9,
+                    BatDau = hienTai.AddHours(-2),
+                    SoGio = 3.0
                 }
+
             };
 
             foreach (var demo in cacPhienVip)
@@ -189,7 +215,9 @@ namespace DoAn_LapTrinhWindowForm.DAL
                 }
 
                 phien.LicSu = demo.MaDemo;
-                phien.TaiKhoanId = demo.TaiKhoanId;
+                string tenTaiKhoan = $"khach{demo.SoTaiKhoan:00}";
+                phien.TaiKhoanId = context.TaiKhoans
+                    .First(tk => tk.TenTaiKhoan == tenTaiKhoan).Id;
                 phien.ThietBiId = thietBi.Id;
                 phien.ThoiGianBatDau = demo.BatDau;
                 phien.ThoiGianKetThuc = demo.BatDau.AddHours(demo.SoGio);
@@ -198,6 +226,8 @@ namespace DoAn_LapTrinhWindowForm.DAL
 
             context.SaveChanges();
         }
+
+        
         public static void Seed(QLTiemNetDbContext context)
         {
             // Neu da co bat ky du lieu nao trong cac bang thi khong seed lai,

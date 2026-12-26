@@ -14,22 +14,13 @@ namespace DoAn_LapTrinhWindowForm
         {
             InitializeComponent();
 
-            this.Text = "Quản lý nhân viên";
-            groupBox1.Text = "Thông tin nhân viên";
+       
 
             CauHinhChucVu();
             CauHinhBang();
 
             // Gắn sự kiện (Designer chưa gắn nên không bị chạy 2 lần)
-            this.Load += frm_NhanVien_Load;
-            btnAdd.Click += btnAdd_Click;
-            btnAlter.Click += btnAlter_Click;
-            btnDelete.Click += btnDelete_Click;
-            btnRefesh.Click += btnRefesh_Click;
-            btnXuatExcel.Click += btnXuatExcel_Click_1;
-            btnEnter.Click += btnEnter_Click;
-            txtSearch.TextChanged += txtSearch_TextChanged;
-            dataGridView1.CellClick += dataGridView1_CellClick;
+           
         }
 
         private void frm_NhanVien_Load(object? sender, EventArgs e)

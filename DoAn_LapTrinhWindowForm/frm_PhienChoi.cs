@@ -6,14 +6,15 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using System.Linq;
-using DoAn_LapTrinhWindowForm.DAL;
-using Microsoft.EntityFrameworkCore;
 using DoAn_LapTrinhWindowForm.UI;
+using DoAn_LapTrinhWindowForm.BLL;
 
 namespace DoAn_LapTrinhWindowForm
 {
     public partial class frm_PhienChoi : Form
     {
+        private readonly PhienChoiBLL phienChoiBLL = new PhienChoiBLL();
+        private readonly ThietBiBLL thietBiBLL = new ThietBiBLL();
         private Button[] cacNutMay;
         private System.Windows.Forms.Timer timerTrangThai;
         private Button? nutMayDangChon;
@@ -32,7 +33,14 @@ namespace DoAn_LapTrinhWindowForm
                 btnPC06, btnPC07, btnPC08, btnPC09, btnPC10,
                 btnPC11, btnPC12, btnPC13, btnPC14, btnPC15,
                 btnPC16, btnPC17, btnPC18, btnPC19, btnPC20,
-                btnVIP01, btnVIP02, btnVIP03, btnVIP04
+
+                btnPC21, btnPC22, btnPC23, btnPC24, btnPC25,
+                btnPC26, btnPC27, btnPC28, btnPC29, btnPC30,
+                btnPC31, btnPC32, btnPC33, btnPC34, btnPC35,
+                btnPC36, btnPC37, btnPC38, btnPC39, btnPC40,
+
+                btnVIP01, btnVIP02, btnVIP03, btnVIP04,
+                btnVIP05, btnVIP06, btnVIP07, btnVIP08
             };
 
             GanMaThietBiChoNut();
@@ -66,19 +74,9 @@ namespace DoAn_LapTrinhWindowForm
 
             nutMayDangChon = nutDuocBam;
 
-            using var db = new QLTiemNetDbContext();
-
             DateTime hienTai = DateTime.Now;
 
-            var phien = db.PhienChois
-                .Include(p => p.TaiKhoan)
-                .Include(p => p.ThietBi)
-                .Where(p =>
-                    p.ThietBiId == maMay &&
-                    p.ThoiGianKetThuc > hienTai)
-                .OrderBy(p => p.ThoiGianBatDau > hienTai ? 1 : 0)
-                .ThenBy(p => p.ThoiGianBatDau)
-                .FirstOrDefault();
+            var phien = phienChoiBLL.LayPhienTheoMay(maMay, hienTai);
 
             lblTenMay.Text = nutDuocBam.Text;
 
@@ -99,10 +97,12 @@ namespace DoAn_LapTrinhWindowForm
                 return;
             }
 
-            if (phien.ThoiGianBatDau > hienTai)
+            var thongTin = phienChoiBLL.TinhThongTinPhien(phien, hienTai);
+
+            if (thongTin.DaDat)
             {
-                TimeSpan choDenGioBatDau = phien.ThoiGianBatDau - hienTai;
-                double tienDuKien = phien.SoGioChoi * phien.ThietBi.Gia;
+                TimeSpan choDenGioBatDau = thongTin.ChoBatDau;
+                double tienDuKien = thongTin.Tien;
 
                 lblTrangThai.Text = "Trạng thái: Đã đặt";
                 lblTrangThai.ForeColor = Color.Goldenrod;
@@ -121,9 +121,9 @@ namespace DoAn_LapTrinhWindowForm
                 return;
             }
 
-            TimeSpan daChoi = hienTai - phien.ThoiGianBatDau;
-            TimeSpan conLai = phien.ThoiGianKetThuc - hienTai;
-            double tienTamTinh = daChoi.TotalHours * phien.ThietBi.Gia;
+            TimeSpan daChoi = thongTin.DaChoi;
+            TimeSpan conLai = thongTin.ConLai;
+            double tienTamTinh = thongTin.Tien;
 
             lblTrangThai.Text = "Trạng thái: Đang chơi";
             lblTrangThai.ForeColor = Color.Firebrick;
@@ -145,17 +145,7 @@ namespace DoAn_LapTrinhWindowForm
         {
             DateTime hienTai = DateTime.Now;
 
-            using var db = new QLTiemNetDbContext();
-
-            var cacPhienChuaKetThuc = db.PhienChois
-                .Where(p => p.ThoiGianKetThuc > hienTai)
-                .Select(p => new
-                {
-                    p.ThietBiId,
-                    p.ThoiGianBatDau,
-                    p.ThoiGianKetThuc
-                })
-                .ToList();
+            var cacPhien = phienChoiBLL.LayPhienChuaKetThuc(hienTai);
 
             foreach (Button nut in cacNutMay)
             {
@@ -165,33 +155,28 @@ namespace DoAn_LapTrinhWindowForm
                     continue;
                 }
 
-                bool dangChoi = cacPhienChuaKetThuc.Any(p =>
-                    p.ThietBiId == maMay &&
-                    p.ThoiGianBatDau <= hienTai &&
-                    p.ThoiGianKetThuc > hienTai);
+                string trangThai = phienChoiBLL.XacDinhTrangThai(
+                    maMay, cacPhien, hienTai);
 
-                bool daDatTruoc = cacPhienChuaKetThuc.Any(p =>
-                    p.ThietBiId == maMay &&
-                    p.ThoiGianBatDau > hienTai);
+                switch (trangThai)
+                {
+                    case "Đang chơi":
+                        nut.BackColor = Color.IndianRed;
+                        break;
 
-                if (dangChoi)
-                {
-                    nut.BackColor = Color.IndianRed;
-                }
-                else if (daDatTruoc)
-                {
-                    nut.BackColor = Color.Gold;
-                }
-                else
-                {
-                    nut.BackColor = Color.LightGreen;
+                    case "Đã đặt":
+                        nut.BackColor = Color.Gold;
+                        break;
+
+                    default:
+                        nut.BackColor = Color.LightGreen;
+                        break;
                 }
             }
         }
-
         private void GanMaThietBiChoNut()
         {
-            using var db = new QLTiemNetDbContext();
+            var danhSachThietBi = thietBiBLL.LayDanhSachThietBi();
 
             foreach (Button nut in cacNutMay)
             {
@@ -207,7 +192,7 @@ namespace DoAn_LapTrinhWindowForm
                     tenThietBi = $"May tinh Gaming {soMay:00}";
                 }
 
-                var thietBi = db.ThietBis
+                var thietBi = danhSachThietBi
                     .FirstOrDefault(tb => tb.TenThietBi == tenThietBi);
 
                 nut.Tag = thietBi?.Id;
@@ -225,42 +210,33 @@ namespace DoAn_LapTrinhWindowForm
 
         private void btnNgatPhien_Click(object sender, EventArgs e)
         {
-            if (nutMayDangChon == null || nutMayDangChon.Tag is not int maMay)
+            if (nutMayDangChon == null ||
+                nutMayDangChon.Tag is not int maMay)
             {
                 MessageBox.Show("Hãy chọn một máy trước.");
                 return;
             }
 
-            DateTime hienTai = DateTime.Now;
+            DialogResult xacNhan = MessageBox.Show(
+                $"Bạn có chắc muốn ngắt phiên tại {nutMayDangChon.Text} không?",
+                "Xác nhận ngắt phiên",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
 
-            using (var db = new QLTiemNetDbContext())
+            if (xacNhan != DialogResult.Yes)
+                return;
+
+            bool thanhCong = phienChoiBLL.NgatPhien(maMay);
+
+            if (!thanhCong)
             {
-                var phien = db.PhienChois.FirstOrDefault(p =>
-                    p.ThietBiId == maMay &&
-                    p.ThoiGianBatDau <= hienTai &&
-                    p.ThoiGianKetThuc > hienTai);
-
-                if (phien == null)
-                {
-                    MessageBox.Show("Máy này hiện không có phiên đang chơi để ngắt.");
-                    return;
-                }
-
-                DialogResult xacNhan = MessageBox.Show(
-                    $"Bạn có chắc muốn ngắt phiên tại {nutMayDangChon.Text} không?",
-                    "Xác nhận ngắt phiên",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (xacNhan != DialogResult.Yes)
-                    return;
-
-                phien.ThoiGianKetThuc = DateTime.Now;
-                phien.SoGioChoi =
-                    (phien.ThoiGianKetThuc - phien.ThoiGianBatDau).TotalHours;
-
-                db.SaveChanges();
+                MessageBox.Show("Máy này hiện không có phiên đang chơi để ngắt.");
+                CapNhatMauMay();
+                NutMay_Click(nutMayDangChon, EventArgs.Empty);
+                return;
             }
+
+            MessageBox.Show("Ngắt phiên thành công.");
 
             CapNhatMauMay();
             NutMay_Click(nutMayDangChon, EventArgs.Empty);
@@ -268,52 +244,51 @@ namespace DoAn_LapTrinhWindowForm
 
         private void btnGiaHan_Click(object sender, EventArgs e)
         {
-            if (nutMayDangChon == null || nutMayDangChon.Tag is not int maMay)
+            if (nutMayDangChon == null ||
+                nutMayDangChon.Tag is not int maMay)
             {
                 MessageBox.Show("Hãy chọn một máy trước.");
                 return;
             }
 
             Button mayDuocChon = nutMayDangChon;
+
             DateTime hienTai = DateTime.Now;
+            var phien = phienChoiBLL.LayPhienTheoMay(maMay, hienTai);
 
-            using (var db = new QLTiemNetDbContext())
+            if (phien == null || phien.ThoiGianBatDau > hienTai)
             {
-                var phien = db.PhienChois
-                    .Include(p => p.TaiKhoan)
-                    .Include(p => p.ThietBi)
-                    .FirstOrDefault(p =>
-                        p.ThietBiId == maMay &&
-                        p.ThoiGianBatDau <= hienTai &&
-                        p.ThoiGianKetThuc > hienTai);
-
-                if (phien == null)
-                {
-                    MessageBox.Show("Chỉ có thể gia hạn hoặc nạp tiền cho máy đang chơi.");
-                    return;
-                }
-
-                using (var formGiaHan = new frm_GiaHanPhienChoi())
-                {
-                    if (formGiaHan.ShowDialog(this) != DialogResult.OK)
-                        return;
-
-                    if (formGiaHan.ChonGiaHanTheoGio)
-                    {
-                        double soGioThem = (double)formGiaHan.SoGio;
-
-                        phien.ThoiGianKetThuc =
-                            phien.ThoiGianKetThuc.AddHours(soGioThem);
-                        phien.SoGioChoi += soGioThem;
-                    }
-                    else
-                    {
-                        phien.TaiKhoan.SoDu += (double)formGiaHan.SoTien;
-                    }
-
-                    db.SaveChanges();
-                }
+                MessageBox.Show("Chỉ có thể gia hạn hoặc nạp tiền cho máy đang chơi.");
+                return;
             }
+
+            using var formGiaHan = new frm_GiaHanPhienChoi();
+
+            if (formGiaHan.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            bool thanhCong;
+
+            if (formGiaHan.ChonGiaHanTheoGio)
+            {
+                thanhCong = phienChoiBLL.GiaHanTheoGio(
+                    maMay, (double)formGiaHan.SoGio);
+            }
+            else
+            {
+                thanhCong = phienChoiBLL.NapTienTheoMay(
+                    maMay, (double)formGiaHan.SoTien);
+            }
+
+            if (!thanhCong)
+            {
+                MessageBox.Show("Không thể thực hiện. Hãy kiểm tra phiên và giá trị nhập.");
+                CapNhatMauMay();
+                NutMay_Click(mayDuocChon, EventArgs.Empty);
+                return;
+            }
+
+            MessageBox.Show("Thực hiện thành công.");
 
             CapNhatMauMay();
             NutMay_Click(mayDuocChon, EventArgs.Empty);

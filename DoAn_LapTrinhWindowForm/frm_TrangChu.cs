@@ -1,3 +1,5 @@
+using DoAn_LapTrinhWindowForm.UI;
+
 namespace DoAn_LapTrinhWindowForm
 {
     public partial class frm_TrangChu : Form
@@ -5,14 +7,18 @@ namespace DoAn_LapTrinhWindowForm
         public frm_TrangChu()
         {
             InitializeComponent();
-            pnlSidebar.BackColor = Color.FromArgb(23, 32, 51);
-            pnlRight.BackColor = Color.FromArgb(244, 246, 250);
-            pnlContent.BackColor = Color.FromArgb(244, 246, 250);
+
             lblDate.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy");
         }
         // Mở form con, không mở trùng nếu form đó đã mở
         private void MoFormCon(Form f)
         {
+            foreach (Form formCu in pnlContent.Controls.OfType<Form>().ToArray())
+            {
+                formCu.Close();
+                formCu.Dispose();
+            }
+
             f.TopLevel = false;
             f.FormBorderStyle = FormBorderStyle.None;
             f.Dock = DockStyle.Fill;
@@ -47,6 +53,20 @@ namespace DoAn_LapTrinhWindowForm
             MoFormCon(new frm_BaoCaoThongKe());
         }
 
+        private void btnMain_Click(object sender, EventArgs e)
+        {
+            // Xóa các form con đang hiển thị
+            foreach (Form formCu in pnlContent.Controls.OfType<Form>().ToArray())
+            {
+                formCu.Close();
+                formCu.Dispose();
+            }
+        }
+
+        private void btnTK_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frm_TaiKhoan());
+        }
     }
 }
 
