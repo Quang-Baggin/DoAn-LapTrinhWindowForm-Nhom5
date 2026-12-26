@@ -2,15 +2,8 @@
 {
     partial class frm_MonAnControl
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,67 +15,86 @@
 
         #region Component Designer generated code
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             picDoAn = new PictureBox();
             lblTenMon = new Label();
             lblGia = new Label();
             btn_Them = new Button();
+
             ((System.ComponentModel.ISupportInitialize)picDoAn).BeginInit();
             SuspendLayout();
-            // 
+
+            //
             // picDoAn
-            // 
+            //
+            picDoAn.BackColor = Color.FromArgb(237, 242, 248);
             picDoAn.Location = new Point(10, 10);
             picDoAn.Name = "picDoAn";
-            picDoAn.Size = new Size(178, 125);
+            picDoAn.Size = new Size(182, 144);
             picDoAn.SizeMode = PictureBoxSizeMode.Zoom;
             picDoAn.TabIndex = 0;
             picDoAn.TabStop = false;
-            // 
+
+            //
             // lblTenMon
-            // 
-            lblTenMon.Location = new Point(10, 145);
+            //
+            lblTenMon.AutoEllipsis = true;
+            lblTenMon.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblTenMon.ForeColor = Color.FromArgb(25, 48, 87);
+            lblTenMon.Location = new Point(10, 162);
             lblTenMon.Name = "lblTenMon";
-            lblTenMon.Size = new Size(178, 25);
+            lblTenMon.Size = new Size(182, 30);
             lblTenMon.TabIndex = 1;
-            lblTenMon.Text = "label1";
-            // 
+            lblTenMon.Text = "Tên món ăn";
+            lblTenMon.TextAlign = ContentAlignment.MiddleLeft;
+
+            //
             // lblGia
-            // 
-            lblGia.ImageAlign = ContentAlignment.BottomCenter;
-            lblGia.Location = new Point(10, 175);
+            //
+            lblGia.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblGia.ForeColor = Color.FromArgb(37, 99, 168);
+            lblGia.Location = new Point(10, 202);
             lblGia.Name = "lblGia";
-            lblGia.Size = new Size(83, 25);
+            lblGia.Size = new Size(100, 36);
             lblGia.TabIndex = 2;
-            lblGia.Text = "label2";
-            // 
+            lblGia.Text = "0 đ";
+            lblGia.TextAlign = ContentAlignment.MiddleLeft;
+
+            //
             // btn_Them
-            // 
-            btn_Them.Location = new Point(105, 175);
+            //
+            btn_Them.BackColor = Color.FromArgb(37, 99, 168);
+            btn_Them.FlatAppearance.BorderSize = 0;
+            btn_Them.FlatStyle = FlatStyle.Flat;
+            btn_Them.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btn_Them.ForeColor = Color.White;
+            btn_Them.Location = new Point(116, 202);
             btn_Them.Name = "btn_Them";
-            btn_Them.Size = new Size(83, 35);
+            btn_Them.Size = new Size(76, 36);
             btn_Them.TabIndex = 3;
             btn_Them.Text = "Thêm";
-            btn_Them.UseVisualStyleBackColor = true;
+            btn_Them.UseVisualStyleBackColor = false;
             btn_Them.Click += btn_Them_Click;
-            // 
-            // MonAnControl
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+
+            //
+            // frm_MonAnControl
+            //
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             BorderStyle = BorderStyle.FixedSingle;
-            Controls.Add(btn_Them);
-            Controls.Add(lblGia);
-            Controls.Add(lblTenMon);
+
             Controls.Add(picDoAn);
+            Controls.Add(lblTenMon);
+            Controls.Add(lblGia);
+            Controls.Add(btn_Them);
+
+            Font = new Font("Segoe UI", 10F);
+            Margin = new Padding(6);
             Name = "frm_MonAnControl";
-            Size = new Size(227, 238);
+            Size = new Size(204, 250);
+
             ((System.ComponentModel.ISupportInitialize)picDoAn).EndInit();
             ResumeLayout(false);
         }

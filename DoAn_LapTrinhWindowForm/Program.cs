@@ -21,6 +21,7 @@ namespace DoAn_LapTrinhWindowForm
 
                 // Them du lieu mau neu database chua co du lieu
                 DataSeeder.Seed(db);
+                DataSeeder.CapNhatMonAn(db);
             }
 
             // Mo giao dien chinh

@@ -62,6 +62,12 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
                     b.Property<double>("Gia")
                         .HasColumnType("float");
 
+                    b.Property<byte[]>("HinhAnh")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("LoaiMon")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("TenDichVu")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

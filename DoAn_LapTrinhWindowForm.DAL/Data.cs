@@ -381,5 +381,64 @@ namespace DoAn_LapTrinhWindowForm.DAL
             transaction.Commit();
             CapNhatPhienDemo(context);
         }
+     
+       public static void CapNhatMonAn(QLTiemNetDbContext context)
+        {
+            string[] doUong =
+            {
+                "Nuoc suoi", "Coca-Cola", "Pepsi",
+                "Tra dao", "Tra sua", "Ca phe",
+                "Nuoc tang luc", "Nuoc cam", "Sua tuoi"
+            };
+
+            string[] doAn =
+            {
+                "Mi ly", "Xuc xich", "Kho ga",
+                "Banh mi", "Snack khoai tay",
+                "Banh trang", "Com hop", "Mi tron",
+                "Banh quy", "Kem"
+            };
+
+            var danhSach = context.DichVus.ToList();
+
+            foreach (var mon in danhSach)
+            {
+                if (string.IsNullOrWhiteSpace(mon.LoaiMon))
+                {
+                    if (doUong.Contains(mon.TenDichVu))
+                    {
+                        mon.LoaiMon = "Đồ uống";
+                    }
+                    else if (doAn.Contains(mon.TenDichVu))
+                    {
+                        mon.LoaiMon = "Đồ ăn";
+                    }
+                    else if (mon.TenDichVu == "Combo an nhe")
+                    {
+                        mon.LoaiMon = "Combo";
+                    }
+                }
+
+                if (mon.HinhAnh == null || mon.HinhAnh.Length == 0)
+                {
+                    string tenResource =
+                        $"HinhDichVu/{mon.TenDichVu}.jpg";
+
+                    using var stream = typeof(DataSeeder).Assembly
+                        .GetManifestResourceStream(tenResource);
+
+                    if (stream != null)
+                    {
+                        using var ms = new MemoryStream();
+
+                        stream.CopyTo(ms);
+
+                        mon.HinhAnh = ms.ToArray();
+                    }
+                }
+            }
+
+            context.SaveChanges();
+        }
     }
 }
