@@ -67,18 +67,21 @@
             groupBox1.Controls.Add(label2);
             groupBox1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox1.ForeColor = Color.Black;
-            groupBox1.Location = new Point(234, 84);
+            groupBox1.Location = new Point(24, 64);
+            groupBox1.Margin = new Padding(3, 2, 3, 2);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(467, 219);
+            groupBox1.Padding = new Padding(3, 2, 3, 2);
+            groupBox1.Size = new Size(1384, 172);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin nhân viên";
             // 
             // txtLuong
             // 
-            txtLuong.Location = new Point(126, 188);
+            txtLuong.Location = new Point(761, 81);
+            txtLuong.Margin = new Padding(3, 2, 3, 2);
             txtLuong.Name = "txtLuong";
-            txtLuong.Size = new Size(279, 25);
+            txtLuong.Size = new Size(526, 25);
             txtLuong.TabIndex = 10;
             // 
             // label7
@@ -86,7 +89,7 @@
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 9F);
             label7.ForeColor = Color.Black;
-            label7.Location = new Point(19, 191);
+            label7.Location = new Point(639, 84);
             label7.Name = "label7";
             label7.Size = new Size(86, 15);
             label7.TabIndex = 9;
@@ -95,16 +98,18 @@
             // cbmChucVu
             // 
             cbmChucVu.FormattingEnabled = true;
-            cbmChucVu.Location = new Point(129, 108);
+            cbmChucVu.Location = new Point(144, 111);
+            cbmChucVu.Margin = new Padding(3, 2, 3, 2);
             cbmChucVu.Name = "cbmChucVu";
-            cbmChucVu.Size = new Size(276, 25);
+            cbmChucVu.Size = new Size(377, 25);
             cbmChucVu.TabIndex = 8;
             // 
             // txtDiaChi
             // 
-            txtDiaChi.Location = new Point(126, 146);
+            txtDiaChi.Location = new Point(761, 36);
+            txtDiaChi.Margin = new Padding(3, 2, 3, 2);
             txtDiaChi.Name = "txtDiaChi";
-            txtDiaChi.Size = new Size(279, 25);
+            txtDiaChi.Size = new Size(526, 25);
             txtDiaChi.TabIndex = 7;
             // 
             // label5
@@ -112,7 +117,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 9F);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(19, 149);
+            label5.Location = new Point(639, 39);
             label5.Name = "label5";
             label5.Size = new Size(49, 15);
             label5.TabIndex = 6;
@@ -120,16 +125,18 @@
             // 
             // txtSDT
             // 
-            txtSDT.Location = new Point(126, 64);
+            txtSDT.Location = new Point(144, 74);
+            txtSDT.Margin = new Padding(3, 2, 3, 2);
             txtSDT.Name = "txtSDT";
-            txtSDT.Size = new Size(279, 25);
+            txtSDT.Size = new Size(377, 25);
             txtSDT.TabIndex = 4;
             // 
             // txtTen
             // 
-            txtTen.Location = new Point(126, 23);
+            txtTen.Location = new Point(144, 36);
+            txtTen.Margin = new Padding(3, 2, 3, 2);
             txtTen.Name = "txtTen";
-            txtTen.Size = new Size(279, 25);
+            txtTen.Size = new Size(377, 25);
             txtTen.TabIndex = 3;
             // 
             // label4
@@ -137,7 +144,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 9F);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(19, 111);
+            label4.Location = new Point(18, 114);
             label4.Name = "label4";
             label4.Size = new Size(57, 15);
             label4.TabIndex = 2;
@@ -148,7 +155,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9F);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(18, 67);
+            label3.Location = new Point(18, 76);
             label3.Name = "label3";
             label3.Size = new Size(85, 15);
             label3.TabIndex = 1;
@@ -159,7 +166,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 9F);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(19, 26);
+            label2.Location = new Point(18, 39);
             label2.Name = "label2";
             label2.Size = new Size(84, 15);
             label2.TabIndex = 0;
@@ -168,19 +175,21 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(326, 20);
+            label1.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            label1.Location = new Point(503, 9);
             label1.Name = "label1";
-            label1.Size = new Size(280, 40);
+            label1.Size = new Size(326, 41);
             label1.TabIndex = 1;
-            label1.Text = "Quản Lý Nhân Viên";
+            label1.Text = "QUẢN LÝ NHÂN VIÊN";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(12, 416);
+            dataGridView1.Location = new Point(24, 356);
+            dataGridView1.Margin = new Padding(3, 2, 3, 2);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(926, 253);
+            dataGridView1.Size = new Size(1384, 315);
             dataGridView1.TabIndex = 2;
             dataGridView1.CellClick += dataGridView1_CellClick;
             // 
@@ -189,11 +198,12 @@
             btnAdd.BackColor = Color.DarkOliveGreen;
             btnAdd.Cursor = Cursors.Hand;
             btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAdd.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAdd.ForeColor = Color.Transparent;
-            btnAdd.Location = new Point(31, 322);
+            btnAdd.Location = new Point(262, 255);
+            btnAdd.Margin = new Padding(3, 2, 3, 2);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(73, 35);
+            btnAdd.Size = new Size(131, 36);
             btnAdd.TabIndex = 3;
             btnAdd.Text = "Thêm";
             btnAdd.UseVisualStyleBackColor = false;
@@ -204,11 +214,12 @@
             btnAlter.BackColor = Color.SteelBlue;
             btnAlter.Cursor = Cursors.Hand;
             btnAlter.FlatStyle = FlatStyle.Flat;
-            btnAlter.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAlter.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAlter.ForeColor = SystemColors.ButtonHighlight;
-            btnAlter.Location = new Point(169, 322);
+            btnAlter.Location = new Point(424, 255);
+            btnAlter.Margin = new Padding(3, 2, 3, 2);
             btnAlter.Name = "btnAlter";
-            btnAlter.Size = new Size(73, 35);
+            btnAlter.Size = new Size(131, 36);
             btnAlter.TabIndex = 4;
             btnAlter.Text = "Sửa";
             btnAlter.UseVisualStyleBackColor = false;
@@ -219,11 +230,12 @@
             btnDelete.BackColor = Color.Chocolate;
             btnDelete.Cursor = Cursors.Hand;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDelete.ForeColor = SystemColors.ControlLightLight;
-            btnDelete.Location = new Point(317, 322);
+            btnDelete.Location = new Point(586, 255);
+            btnDelete.Margin = new Padding(3, 2, 3, 2);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(73, 35);
+            btnDelete.Size = new Size(131, 36);
             btnDelete.TabIndex = 5;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = false;
@@ -231,9 +243,10 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(86, 386);
+            txtSearch.Location = new Point(109, 311);
+            txtSearch.Margin = new Padding(3, 2, 3, 2);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(317, 23);
+            txtSearch.Size = new Size(377, 23);
             txtSearch.TabIndex = 9;
             // 
             // label6
@@ -241,7 +254,7 @@
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 9F);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(17, 389);
+            label6.Location = new Point(24, 315);
             label6.Name = "label6";
             label6.Size = new Size(63, 15);
             label6.TabIndex = 8;
@@ -249,9 +262,11 @@
             // 
             // btnEnter
             // 
-            btnEnter.Location = new Point(419, 382);
+            btnEnter.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnEnter.Location = new Point(503, 310);
+            btnEnter.Margin = new Padding(3, 2, 3, 2);
             btnEnter.Name = "btnEnter";
-            btnEnter.Size = new Size(73, 28);
+            btnEnter.Size = new Size(96, 28);
             btnEnter.TabIndex = 10;
             btnEnter.Text = "Nhập";
             btnEnter.UseVisualStyleBackColor = true;
@@ -262,11 +277,12 @@
             btnRefesh.BackColor = Color.LightSlateGray;
             btnRefesh.Cursor = Cursors.Hand;
             btnRefesh.FlatStyle = FlatStyle.Flat;
-            btnRefesh.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRefesh.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRefesh.ForeColor = SystemColors.ControlLightLight;
-            btnRefesh.Location = new Point(458, 322);
+            btnRefesh.Location = new Point(748, 255);
+            btnRefesh.Margin = new Padding(3, 2, 3, 2);
             btnRefesh.Name = "btnRefesh";
-            btnRefesh.Size = new Size(73, 35);
+            btnRefesh.Size = new Size(131, 36);
             btnRefesh.TabIndex = 11;
             btnRefesh.Text = "Làm Mới";
             btnRefesh.UseVisualStyleBackColor = false;
@@ -277,11 +293,12 @@
             btnXuatExcel.BackColor = Color.Goldenrod;
             btnXuatExcel.Cursor = Cursors.Hand;
             btnXuatExcel.FlatStyle = FlatStyle.Flat;
-            btnXuatExcel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnXuatExcel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnXuatExcel.ForeColor = SystemColors.ControlLightLight;
-            btnXuatExcel.Location = new Point(590, 322);
+            btnXuatExcel.Location = new Point(910, 255);
+            btnXuatExcel.Margin = new Padding(3, 2, 3, 2);
             btnXuatExcel.Name = "btnXuatExcel";
-            btnXuatExcel.Size = new Size(83, 35);
+            btnXuatExcel.Size = new Size(149, 36);
             btnXuatExcel.TabIndex = 12;
             btnXuatExcel.Text = "Xuất Excel";
             btnXuatExcel.UseVisualStyleBackColor = false;
@@ -291,7 +308,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(950, 671);
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(1432, 710);
             Controls.Add(btnXuatExcel);
             Controls.Add(btnRefesh);
             Controls.Add(btnEnter);
@@ -303,6 +321,10 @@
             Controls.Add(dataGridView1);
             Controls.Add(label1);
             Controls.Add(groupBox1);
+            Font = new Font("Segoe UI", 9F);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Margin = new Padding(3, 2, 3, 2);
+            MaximizeBox = false;
             Name = "frm_NhanVien";
             Text = "Quản lý nhân viên";
             Load += frm_NhanVien_Load;
@@ -336,5 +358,6 @@
         private TextBox txtLuong;
         private Label label7;
         private Button btnXuatExcel;
+
     }
 }

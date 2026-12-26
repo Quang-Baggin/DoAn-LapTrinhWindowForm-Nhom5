@@ -59,7 +59,7 @@
             // 
             // pnlSidebar
             // 
-            pnlSidebar.BackColor = Color.DimGray;
+            pnlSidebar.BackColor = Color.FromArgb(23, 32, 51);
             pnlSidebar.Controls.Add(btnBC);
             pnlSidebar.Controls.Add(btnFood);
             pnlSidebar.Controls.Add(btnPhien);
@@ -70,7 +70,7 @@
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(230, 630);
+            pnlSidebar.Size = new Size(230, 908);
             pnlSidebar.TabIndex = 0;
             // 
             // btnBC
@@ -131,6 +131,7 @@
             btnMain.TabIndex = 1;
             btnMain.Text = "Trang Chủ";
             btnMain.UseVisualStyleBackColor = true;
+            btnMain.Click += btnMain_Click;
             // 
             // label1
             // 
@@ -150,7 +151,7 @@
             pnlRight.Dock = DockStyle.Fill;
             pnlRight.Location = new Point(230, 0);
             pnlRight.Name = "pnlRight";
-            pnlRight.Size = new Size(918, 630);
+            pnlRight.Size = new Size(1390, 908);
             pnlRight.TabIndex = 1;
             // 
             // pnlContent
@@ -166,14 +167,14 @@
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(0, 88);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(918, 542);
+            pnlContent.Size = new Size(1390, 820);
             pnlContent.TabIndex = 1;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(569, 296);
+            label5.Location = new Point(921, 444);
             label5.Name = "label5";
             label5.Size = new Size(298, 25);
             label5.TabIndex = 4;
@@ -183,7 +184,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(312, 178);
+            label4.Location = new Point(570, 284);
             label4.Name = "label4";
             label4.Size = new Size(258, 25);
             label4.TabIndex = 4;
@@ -193,7 +194,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(75, 87);
+            label3.Location = new Point(256, 130);
             label3.Name = "label3";
             label3.Size = new Size(234, 25);
             label3.TabIndex = 3;
@@ -202,9 +203,9 @@
             // pictureBox3
             // 
             pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.Location = new Point(520, 316);
+            pictureBox3.Location = new Point(848, 460);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(372, 190);
+            pictureBox3.Size = new Size(428, 217);
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 2;
             pictureBox3.TabStop = false;
@@ -212,9 +213,9 @@
             // pictureBox2
             // 
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(292, 196);
+            pictureBox2.Location = new Point(532, 298);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(327, 182);
+            pictureBox2.Size = new Size(337, 191);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 1;
             pictureBox2.TabStop = false;
@@ -222,9 +223,9 @@
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(44, 105);
+            pictureBox1.Location = new Point(207, 149);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(320, 150);
+            pictureBox1.Size = new Size(345, 160);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
@@ -237,7 +238,7 @@
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(918, 88);
+            pnlHeader.Size = new Size(1390, 88);
             pnlHeader.TabIndex = 0;
             // 
             // lblDate
@@ -266,13 +267,14 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(1148, 630);
+            ClientSize = new Size(1620, 908);
             Controls.Add(pnlRight);
             Controls.Add(pnlSidebar);
             MinimumSize = new Size(1098, 620);
             Name = "frm_TrangChu";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "NET MANAGER";
+            WindowState = FormWindowState.Maximized;
             pnlSidebar.ResumeLayout(false);
             pnlSidebar.PerformLayout();
             pnlRight.ResumeLayout(false);
