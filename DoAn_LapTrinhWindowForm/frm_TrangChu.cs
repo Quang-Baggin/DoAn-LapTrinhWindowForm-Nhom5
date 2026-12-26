@@ -1,3 +1,5 @@
+using DoAn_LapTrinhWindowForm.UI;
+
 namespace DoAn_LapTrinhWindowForm
 {
     public partial class frm_TrangChu : Form
@@ -59,6 +61,11 @@ namespace DoAn_LapTrinhWindowForm
                 formCu.Close();
                 formCu.Dispose();
             }
+        }
+
+        private void btnTK_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frm_TaiKhoan());
         }
     }
 }

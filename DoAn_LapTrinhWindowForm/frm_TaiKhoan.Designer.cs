@@ -29,6 +29,11 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            btnLamMoi = new Button();
+            btnXoa = new Button();
+            btnSua = new Button();
+            btnThem = new Button();
+            chkTrangThai = new CheckBox();
             txtSoDu = new TextBox();
             label6 = new Label();
             cboPhanQuyen = new ComboBox();
@@ -38,28 +43,23 @@
             txtTenTK = new TextBox();
             label3 = new Label();
             groupBox2 = new GroupBox();
-            dgvTaiKhoan = new DataGridView();
-            dgvLichSu = new DataGridView();
-            label2 = new Label();
-            txtTimKiem = new TextBox();
-            label1 = new Label();
-            chkTrangThai = new CheckBox();
-            btnThem = new Button();
-            btnSua = new Button();
-            btnXoa = new Button();
-            btnLamMoi = new Button();
             lblNhanVien = new Label();
             cboNhanVien = new ComboBox();
             lblSoTien = new Label();
             numSoTien = new NumericUpDown();
             lblTaiKhoanChon = new Label();
             btnNapTien = new Button();
+            dgvTaiKhoan = new DataGridView();
+            dgvLichSu = new DataGridView();
+            label2 = new Label();
+            txtTimKiem = new TextBox();
+            label1 = new Label();
             lblLichSu = new Label();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numSoTien).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTaiKhoan).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvLichSu).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numSoTien).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -84,6 +84,70 @@
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin tài khoản";
+            // 
+            // btnLamMoi
+            // 
+            btnLamMoi.BackColor = Color.DarkGray;
+            btnLamMoi.FlatStyle = FlatStyle.Flat;
+            btnLamMoi.ForeColor = SystemColors.ControlLightLight;
+            btnLamMoi.Location = new Point(423, 244);
+            btnLamMoi.Name = "btnLamMoi";
+            btnLamMoi.Size = new Size(94, 38);
+            btnLamMoi.TabIndex = 16;
+            btnLamMoi.Text = "Làm mới";
+            btnLamMoi.UseVisualStyleBackColor = false;
+            btnLamMoi.Click += btnLamMoi_Click;
+            // 
+            // btnXoa
+            // 
+            btnXoa.BackColor = Color.Chocolate;
+            btnXoa.FlatStyle = FlatStyle.Flat;
+            btnXoa.ForeColor = SystemColors.ControlLightLight;
+            btnXoa.Location = new Point(289, 244);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Size = new Size(94, 38);
+            btnXoa.TabIndex = 15;
+            btnXoa.Text = "Xóa";
+            btnXoa.UseVisualStyleBackColor = false;
+            btnXoa.Click += btnXoa_Click;
+            // 
+            // btnSua
+            // 
+            btnSua.BackColor = Color.SteelBlue;
+            btnSua.FlatStyle = FlatStyle.Flat;
+            btnSua.ForeColor = SystemColors.ControlLightLight;
+            btnSua.Location = new Point(148, 244);
+            btnSua.Name = "btnSua";
+            btnSua.Size = new Size(94, 38);
+            btnSua.TabIndex = 14;
+            btnSua.Text = "Sửa";
+            btnSua.UseVisualStyleBackColor = false;
+            btnSua.Click += btnSua_Click;
+            // 
+            // btnThem
+            // 
+            btnThem.BackColor = Color.DarkOliveGreen;
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.ForeColor = SystemColors.ControlLightLight;
+            btnThem.Location = new Point(10, 244);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(94, 38);
+            btnThem.TabIndex = 13;
+            btnThem.Text = "Thêm";
+            btnThem.UseVisualStyleBackColor = false;
+            btnThem.Click += btnThem_Click;
+            // 
+            // chkTrangThai
+            // 
+            chkTrangThai.AutoSize = true;
+            chkTrangThai.Checked = true;
+            chkTrangThai.CheckState = CheckState.Checked;
+            chkTrangThai.Location = new Point(95, 217);
+            chkTrangThai.Name = "chkTrangThai";
+            chkTrangThai.Size = new Size(128, 21);
+            chkTrangThai.TabIndex = 12;
+            chkTrangThai.Text = "Đang hoạt động";
+            chkTrangThai.UseVisualStyleBackColor = true;
             // 
             // txtSoDu
             // 
@@ -171,108 +235,6 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Nạp tiền";
             // 
-            // dgvTaiKhoan
-            // 
-            dgvTaiKhoan.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTaiKhoan.Location = new Point(12, 413);
-            dgvTaiKhoan.Name = "dgvTaiKhoan";
-            dgvTaiKhoan.Size = new Size(596, 275);
-            dgvTaiKhoan.TabIndex = 4;
-            // 
-            // dgvLichSu
-            // 
-            dgvLichSu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvLichSu.Location = new Point(642, 413);
-            dgvLichSu.Name = "dgvLichSu";
-            dgvLichSu.Size = new Size(446, 275);
-            dgvLichSu.TabIndex = 5;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(398, 9);
-            label2.Name = "label2";
-            label2.Size = new Size(272, 40);
-            label2.TabIndex = 6;
-            label2.Text = "Quản Lý Tài Khoản";
-            // 
-            // txtTimKiem
-            // 
-            txtTimKiem.Location = new Point(85, 384);
-            txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(328, 23);
-            txtTimKiem.TabIndex = 3;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(22, 387);
-            label1.Name = "label1";
-            label1.Size = new Size(60, 15);
-            label1.TabIndex = 2;
-            label1.Text = "Tìm kiếm:";
-            // 
-            // chkTrangThai
-            // 
-            chkTrangThai.AutoSize = true;
-            chkTrangThai.Checked = true;
-            chkTrangThai.CheckState = CheckState.Checked;
-            chkTrangThai.Location = new Point(95, 217);
-            chkTrangThai.Name = "chkTrangThai";
-            chkTrangThai.Size = new Size(128, 21);
-            chkTrangThai.TabIndex = 12;
-            chkTrangThai.Text = "Đang hoạt động";
-            chkTrangThai.UseVisualStyleBackColor = true;
-            // 
-            // btnThem
-            // 
-            btnThem.BackColor = Color.DarkOliveGreen;
-            btnThem.FlatStyle = FlatStyle.Flat;
-            btnThem.ForeColor = SystemColors.ControlLightLight;
-            btnThem.Location = new Point(10, 244);
-            btnThem.Name = "btnThem";
-            btnThem.Size = new Size(94, 38);
-            btnThem.TabIndex = 13;
-            btnThem.Text = "Thêm";
-            btnThem.UseVisualStyleBackColor = false;
-            // 
-            // btnSua
-            // 
-            btnSua.BackColor = Color.SteelBlue;
-            btnSua.FlatStyle = FlatStyle.Flat;
-            btnSua.ForeColor = SystemColors.ControlLightLight;
-            btnSua.Location = new Point(148, 244);
-            btnSua.Name = "btnSua";
-            btnSua.Size = new Size(94, 38);
-            btnSua.TabIndex = 14;
-            btnSua.Text = "Sửa";
-            btnSua.UseVisualStyleBackColor = false;
-            // 
-            // btnXoa
-            // 
-            btnXoa.BackColor = Color.Chocolate;
-            btnXoa.FlatStyle = FlatStyle.Flat;
-            btnXoa.ForeColor = SystemColors.ControlLightLight;
-            btnXoa.Location = new Point(289, 244);
-            btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(94, 38);
-            btnXoa.TabIndex = 15;
-            btnXoa.Text = "Xóa";
-            btnXoa.UseVisualStyleBackColor = false;
-            // 
-            // btnLamMoi
-            // 
-            btnLamMoi.BackColor = Color.DarkGray;
-            btnLamMoi.FlatStyle = FlatStyle.Flat;
-            btnLamMoi.ForeColor = SystemColors.ControlLightLight;
-            btnLamMoi.Location = new Point(423, 244);
-            btnLamMoi.Name = "btnLamMoi";
-            btnLamMoi.Size = new Size(94, 38);
-            btnLamMoi.TabIndex = 16;
-            btnLamMoi.Text = "Làm mới";
-            btnLamMoi.UseVisualStyleBackColor = false;
-            // 
             // lblNhanVien
             // 
             lblNhanVien.AutoSize = true;
@@ -336,6 +298,51 @@
             btnNapTien.TabIndex = 11;
             btnNapTien.Text = "NẠP TIỀN";
             btnNapTien.UseVisualStyleBackColor = false;
+            btnNapTien.Click += btnNapTien_Click;
+            // 
+            // dgvTaiKhoan
+            // 
+            dgvTaiKhoan.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTaiKhoan.Location = new Point(12, 413);
+            dgvTaiKhoan.Name = "dgvTaiKhoan";
+            dgvTaiKhoan.Size = new Size(596, 275);
+            dgvTaiKhoan.TabIndex = 4;
+            dgvTaiKhoan.CellClick += dgvTaiKhoan_CellClick;
+            // 
+            // dgvLichSu
+            // 
+            dgvLichSu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvLichSu.Location = new Point(642, 413);
+            dgvLichSu.Name = "dgvLichSu";
+            dgvLichSu.Size = new Size(446, 275);
+            dgvLichSu.TabIndex = 5;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.Location = new Point(398, 9);
+            label2.Name = "label2";
+            label2.Size = new Size(272, 40);
+            label2.TabIndex = 6;
+            label2.Text = "Quản Lý Tài Khoản";
+            // 
+            // txtTimKiem
+            // 
+            txtTimKiem.Location = new Point(85, 384);
+            txtTimKiem.Name = "txtTimKiem";
+            txtTimKiem.Size = new Size(328, 23);
+            txtTimKiem.TabIndex = 3;
+            txtTimKiem.TextChanged += txtTimKiem_TextChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(22, 387);
+            label1.Name = "label1";
+            label1.Size = new Size(60, 15);
+            label1.TabIndex = 2;
+            label1.Text = "Tìm kiếm:";
             // 
             // lblLichSu
             // 
@@ -361,14 +368,15 @@
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frm_TaiKhoan";
-            Text = "frm_TaiKhoan";
+            Text = "Quản Lý Tài Khoản ";
+            Load += frm_TaiKhoan_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numSoTien).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTaiKhoan).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvLichSu).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numSoTien).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

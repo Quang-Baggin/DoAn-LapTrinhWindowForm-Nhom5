@@ -48,6 +48,7 @@
             pnlHeader = new Panel();
             lblDate = new Label();
             label2 = new Label();
+            btnTK = new Button();
             pnlSidebar.SuspendLayout();
             pnlRight.SuspendLayout();
             pnlContent.SuspendLayout();
@@ -60,6 +61,7 @@
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.FromArgb(23, 32, 51);
+            pnlSidebar.Controls.Add(btnTK);
             pnlSidebar.Controls.Add(btnBC);
             pnlSidebar.Controls.Add(btnFood);
             pnlSidebar.Controls.Add(btnPhien);
@@ -75,7 +77,7 @@
             // 
             // btnBC
             // 
-            btnBC.Location = new Point(38, 570);
+            btnBC.Location = new Point(38, 663);
             btnBC.Name = "btnBC";
             btnBC.Size = new Size(144, 40);
             btnBC.TabIndex = 5;
@@ -262,6 +264,16 @@
             label2.TabIndex = 0;
             label2.Text = "Hello Manager!";
             // 
+            // btnTK
+            // 
+            btnTK.Location = new Point(38, 564);
+            btnTK.Name = "btnTK";
+            btnTK.Size = new Size(144, 40);
+            btnTK.TabIndex = 6;
+            btnTK.Text = "Quản lý tài khoản";
+            btnTK.UseVisualStyleBackColor = true;
+            btnTK.Click += btnTK_Click;
+            // 
             // frm_TrangChu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -309,5 +321,6 @@
         private Label label5;
         private Label label4;
         private Label label3;
+        private Button btnTK;
     }
 }
