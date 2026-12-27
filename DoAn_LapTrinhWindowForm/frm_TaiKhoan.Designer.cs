@@ -308,6 +308,7 @@
             dgvTaiKhoan.Size = new Size(596, 275);
             dgvTaiKhoan.TabIndex = 4;
             dgvTaiKhoan.CellClick += dgvTaiKhoan_CellClick;
+            dgvTaiKhoan.CellContentClick += dgvTaiKhoan_CellContentClick;
             // 
             // dgvLichSu
             // 

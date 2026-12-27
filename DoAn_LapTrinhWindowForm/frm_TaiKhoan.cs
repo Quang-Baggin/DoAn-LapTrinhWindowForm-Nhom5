@@ -23,6 +23,8 @@ namespace DoAn_LapTrinhWindowForm.UI
             CauHinhBangLichSu();
         }
 
+        private TaiKhoanBLL taiKhoanBLL = new TaiKhoanBLL();
+
         private void frm_TaiKhoan_Load(object sender, EventArgs e)
         {
             NapDanhSachNhanVien();
@@ -173,7 +175,9 @@ namespace DoAn_LapTrinhWindowForm.UI
             taiKhoanDangChon = tk;
 
             txtTenTK.Text = tk.TenTaiKhoan;
-            txtMatKhau.Text = tk.MatKhau;
+            txtMatKhau.Text = string.IsNullOrEmpty(tk.PasswordHash)
+    ? "Chưa thiết lập"
+    : "Đã thiết lập";
             cboPhanQuyen.SelectedIndex = cboPhanQuyen.FindStringExact(tk.PhanQuyen);
             txtSoDu.Text = tk.SoDu.ToString("N0");
             chkTrangThai.Checked = tk.TrangThai;
@@ -346,6 +350,11 @@ namespace DoAn_LapTrinhWindowForm.UI
             {
                 BaoLoi(ex);
             }
+        }
+
+        private void dgvTaiKhoan_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

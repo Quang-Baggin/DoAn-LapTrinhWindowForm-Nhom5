@@ -5,19 +5,11 @@
 namespace DoAn_LapTrinhWindowForm.DAL.Migrations
 {
     /// <inheritdoc />
-    public partial class AllowNullThietBi : Migration
+    public partial class AllowNullThietBiConfig : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AlterColumn<string>(
-                name: "TenThietBi",
-                table: "ThietBis",
-                type: "nvarchar(max)",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "nvarchar(max)");
-
             migrationBuilder.AlterColumn<string>(
                 name: "MaThietBi",
                 table: "ThietBis",
@@ -30,16 +22,6 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AlterColumn<string>(
-                name: "TenThietBi",
-                table: "ThietBis",
-                type: "nvarchar(max)",
-                nullable: false,
-                defaultValue: "",
-                oldClrType: typeof(string),
-                oldType: "nvarchar(max)",
-                oldNullable: true);
-
             migrationBuilder.AlterColumn<string>(
                 name: "MaThietBi",
                 table: "ThietBis",

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DoAn_LapTrinhWindowForm.DAL.Migrations
 {
     [DbContext(typeof(QLTiemNetDbContext))]
-    [Migration("20261226201220_AllowNullThietBi")]
-    partial class AllowNullThietBi
+    [Migration("20261227061823_AllowNullThietBiConfig")]
+    partial class AllowNullThietBiConfig
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -64,6 +64,12 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
 
                     b.Property<double>("Gia")
                         .HasColumnType("float");
+
+                    b.Property<byte[]>("HinhAnh")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("LoaiMon")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TenDichVu")
                         .IsRequired()
@@ -232,7 +238,7 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
                     b.Property<DateTime?>("NgayBaoTriTiepTheo")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("NgayNhap")
+                    b.Property<DateTime?>("NgayNhap")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("OCung")
@@ -245,7 +251,6 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TrangThai")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ViTri")

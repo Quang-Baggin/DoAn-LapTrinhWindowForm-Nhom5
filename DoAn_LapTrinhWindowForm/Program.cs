@@ -33,7 +33,7 @@ namespace DoAn_LapTrinhWindowForm
             }
 
             // Mo giao dien chinh
-            Application.Run(new frm_TrangChu());
+            Application.Run(new log());
         }
     }
 }

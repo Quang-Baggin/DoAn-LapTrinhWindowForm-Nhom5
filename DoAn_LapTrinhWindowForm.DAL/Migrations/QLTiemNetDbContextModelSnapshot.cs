@@ -181,6 +181,10 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PhanQuyen")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -208,15 +212,49 @@ namespace DoAn_LapTrinhWindowForm.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("CPU")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GPU")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<double>("Gia")
                         .HasColumnType("float");
 
+                    b.Property<DateTime?>("HanBaoHanh")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LoaiThietBi")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MaThietBi")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Mainboard")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("NgayBaoTriGanNhat")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NgayBaoTriTiepTheo")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NgayNhap")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("OCung")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RAM")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("TenThietBi")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TrangThai")
-                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ViTri")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

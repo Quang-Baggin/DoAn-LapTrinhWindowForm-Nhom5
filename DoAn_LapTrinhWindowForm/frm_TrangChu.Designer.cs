@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_TrangChu));
             pnlSidebar = new Panel();
+            btnTK = new Button();
             btnBC = new Button();
             btnFood = new Button();
             btnPhien = new Button();
@@ -46,9 +47,11 @@
             pictureBox2 = new PictureBox();
             pictureBox1 = new PictureBox();
             pnlHeader = new Panel();
+            lblPhanQuyen = new Label();
+            lblTenTaiKhoan = new Label();
             lblDate = new Label();
             label2 = new Label();
-            btnTK = new Button();
+            btnDangXuat = new Button();
             pnlSidebar.SuspendLayout();
             pnlRight.SuspendLayout();
             pnlContent.SuspendLayout();
@@ -61,6 +64,7 @@
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.FromArgb(23, 32, 51);
+            pnlSidebar.Controls.Add(btnDangXuat);
             pnlSidebar.Controls.Add(btnTK);
             pnlSidebar.Controls.Add(btnBC);
             pnlSidebar.Controls.Add(btnFood);
@@ -74,6 +78,16 @@
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.Size = new Size(230, 908);
             pnlSidebar.TabIndex = 0;
+            // 
+            // btnTK
+            // 
+            btnTK.Location = new Point(38, 564);
+            btnTK.Name = "btnTK";
+            btnTK.Size = new Size(144, 40);
+            btnTK.TabIndex = 6;
+            btnTK.Text = "Quản lý tài khoản";
+            btnTK.UseVisualStyleBackColor = true;
+            btnTK.Click += btnTK_Click;
             // 
             // btnBC
             // 
@@ -235,6 +249,8 @@
             // pnlHeader
             // 
             pnlHeader.BackColor = Color.FromArgb(37, 99, 235);
+            pnlHeader.Controls.Add(lblPhanQuyen);
+            pnlHeader.Controls.Add(lblTenTaiKhoan);
             pnlHeader.Controls.Add(lblDate);
             pnlHeader.Controls.Add(label2);
             pnlHeader.Dock = DockStyle.Top;
@@ -242,6 +258,24 @@
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Size = new Size(1390, 88);
             pnlHeader.TabIndex = 0;
+            // 
+            // lblPhanQuyen
+            // 
+            lblPhanQuyen.AutoSize = true;
+            lblPhanQuyen.Location = new Point(1318, 45);
+            lblPhanQuyen.Name = "lblPhanQuyen";
+            lblPhanQuyen.Size = new Size(38, 15);
+            lblPhanQuyen.TabIndex = 5;
+            lblPhanQuyen.Text = "label6";
+            // 
+            // lblTenTaiKhoan
+            // 
+            lblTenTaiKhoan.AutoSize = true;
+            lblTenTaiKhoan.Location = new Point(1318, 21);
+            lblTenTaiKhoan.Name = "lblTenTaiKhoan";
+            lblTenTaiKhoan.Size = new Size(38, 15);
+            lblTenTaiKhoan.TabIndex = 5;
+            lblTenTaiKhoan.Text = "label6";
             // 
             // lblDate
             // 
@@ -264,15 +298,15 @@
             label2.TabIndex = 0;
             label2.Text = "Hello Manager!";
             // 
-            // btnTK
+            // btnDangXuat
             // 
-            btnTK.Location = new Point(38, 564);
-            btnTK.Name = "btnTK";
-            btnTK.Size = new Size(144, 40);
-            btnTK.TabIndex = 6;
-            btnTK.Text = "Quản lý tài khoản";
-            btnTK.UseVisualStyleBackColor = true;
-            btnTK.Click += btnTK_Click;
+            btnDangXuat.Location = new Point(38, 744);
+            btnDangXuat.Name = "btnDangXuat";
+            btnDangXuat.Size = new Size(144, 40);
+            btnDangXuat.TabIndex = 7;
+            btnDangXuat.Text = "Đăng xuất";
+            btnDangXuat.UseVisualStyleBackColor = true;
+            btnDangXuat.Click += btnDangXuat_Click;
             // 
             // frm_TrangChu
             // 
@@ -287,6 +321,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "NET MANAGER";
             WindowState = FormWindowState.Maximized;
+            Load += frm_TrangChu_Load;
             pnlSidebar.ResumeLayout(false);
             pnlSidebar.PerformLayout();
             pnlRight.ResumeLayout(false);
@@ -322,5 +357,8 @@
         private Label label4;
         private Label label3;
         private Button btnTK;
+        private Label lblTenTaiKhoan;
+        private Label lblPhanQuyen;
+        private Button btnDangXuat;
     }
 }

@@ -1,5 +1,6 @@
 ﻿using DoAn_LapTrinhWindowForm.DAL;
 using DoAn_LapTrinhWindowForm.DAL.models;
+using DoAn_LapTrinhWindowForm.BLL.Security;
 
 namespace DoAn_LapTrinhWindowForm.BLL
 {
@@ -55,8 +56,18 @@ namespace DoAn_LapTrinhWindowForm.BLL
         {
             Validate(tk);
 
-            if (GetList().Any(x => x.TenTaiKhoan.Equals(tk.TenTaiKhoan, StringComparison.OrdinalIgnoreCase)))
+            if (GetList().Any(x =>
+                x.TenTaiKhoan.Equals(
+                    tk.TenTaiKhoan,
+                    StringComparison.OrdinalIgnoreCase)))
+            {
                 throw new Exception("Tên tài khoản này đã tồn tại!");
+            }
+
+            tk.PasswordHash = PasswordHelper.HashPassword(tk.MatKhau);
+
+            // Không lưu mật khẩu gốc vào cơ sở dữ liệu
+            tk.MatKhau = "";
 
             dal.Add(tk);
         }
@@ -127,6 +138,51 @@ namespace DoAn_LapTrinhWindowForm.BLL
                     SoTienNap = p.SoTienNap
                 })
                 .ToList();
+        }
+
+        public void ChuyenMatKhauSangHash()
+        {
+            var danhSach = GetList();
+
+            foreach (var taiKhoan in danhSach)
+            {
+                if (!string.IsNullOrEmpty(taiKhoan.PasswordHash))
+                    continue;
+
+                if (string.IsNullOrEmpty(taiKhoan.MatKhau))
+                    continue;
+
+                taiKhoan.PasswordHash =
+                    PasswordHelper.HashPassword(taiKhoan.MatKhau);
+
+                dal.Update(taiKhoan.Id, taiKhoan);
+            }
+        }
+        public TaiKhoan? DangNhap(string tenTaiKhoan, string matKhau)
+        {
+            if (string.IsNullOrWhiteSpace(tenTaiKhoan) ||
+                string.IsNullOrWhiteSpace(matKhau))
+            {
+                return null;
+            }
+
+            var taiKhoan = GetList()
+                .FirstOrDefault(x =>
+                    x.TenTaiKhoan.Equals(
+                        tenTaiKhoan.Trim(),
+                        StringComparison.OrdinalIgnoreCase));
+
+            if (taiKhoan == null)
+                return null;
+
+            if (string.IsNullOrEmpty(taiKhoan.PasswordHash))
+                return null;
+
+            bool hopLe = PasswordHelper.VerifyPassword(
+                matKhau,
+                taiKhoan.PasswordHash);
+
+            return hopLe ? taiKhoan : null;
         }
     }
 }

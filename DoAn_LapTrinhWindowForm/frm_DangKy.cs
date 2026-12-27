@@ -57,7 +57,7 @@ namespace DoAn_LapTrinhWindowForm.UI
                     MatKhau = matKhau,
 
                     // Tạm cấp Admin để kiểm thử
-                    PhanQuyen = "Admin",
+                    PhanQuyen = "KhachHang",
 
                     SoDu = 0,
                     TrangThai = true
@@ -66,7 +66,7 @@ namespace DoAn_LapTrinhWindowForm.UI
                 bll.Add(tk);
 
                 MessageBox.Show(
-                    "Tạo tài khoản thành công!\nQuyền: Admin\nSố dư: 0đ",
+                    "Tạo tài khoản thành công!\nQuyền: KhachHang\nSố dư: 0đ",
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information

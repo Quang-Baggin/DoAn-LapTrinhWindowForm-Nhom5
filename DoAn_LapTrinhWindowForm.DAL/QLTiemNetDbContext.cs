@@ -22,7 +22,7 @@ namespace DoAn_LapTrinhWindowForm.DAL
         {
             // Sửa lại Server cho đúng máy của bạn trước khi chạy thử
             optionsBuilder.UseSqlServer(
-            "Server=LAPTOP-8RMS3EOI;" +
+            "Server=.\\SQLEXPRESS;" +
             "Database=QLTiemNet;" +
             "Trusted_Connection=True;TrustServerCertificate=True;"
             );
