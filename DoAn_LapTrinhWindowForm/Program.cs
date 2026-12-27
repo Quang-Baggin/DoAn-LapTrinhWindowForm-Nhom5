@@ -33,7 +33,13 @@ namespace DoAn_LapTrinhWindowForm
             }
 
             // Mo giao dien chinh
-            Application.Run(new log());
+            Application.Run(new log());   // TẠM TẮT đăng nhập
+
+            //Application.Run(new frm_TrangChu(new DoAn_LapTrinhWindowForm.DAL.models.TaiKhoan
+            //{
+            //    TenTaiKhoan = "tam",
+            //    PhanQuyen = "Admin"
+            //}));
         }
     }
 }

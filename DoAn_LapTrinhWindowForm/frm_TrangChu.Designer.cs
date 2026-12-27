@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_TrangChu));
             pnlSidebar = new Panel();
+            btnDangXuat = new Button();
             btnTK = new Button();
             btnBC = new Button();
             btnFood = new Button();
@@ -51,7 +52,6 @@
             lblTenTaiKhoan = new Label();
             lblDate = new Label();
             label2 = new Label();
-            btnDangXuat = new Button();
             pnlSidebar.SuspendLayout();
             pnlRight.SuspendLayout();
             pnlContent.SuspendLayout();
@@ -78,6 +78,16 @@
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.Size = new Size(230, 908);
             pnlSidebar.TabIndex = 0;
+            // 
+            // btnDangXuat
+            // 
+            btnDangXuat.Location = new Point(38, 744);
+            btnDangXuat.Name = "btnDangXuat";
+            btnDangXuat.Size = new Size(144, 40);
+            btnDangXuat.TabIndex = 7;
+            btnDangXuat.Text = "Đăng xuất";
+            btnDangXuat.UseVisualStyleBackColor = true;
+            btnDangXuat.Click += btnDangXuat_Click;
             // 
             // btnTK
             // 
@@ -262,6 +272,7 @@
             // lblPhanQuyen
             // 
             lblPhanQuyen.AutoSize = true;
+            lblPhanQuyen.ForeColor = SystemColors.ControlLightLight;
             lblPhanQuyen.Location = new Point(1318, 45);
             lblPhanQuyen.Name = "lblPhanQuyen";
             lblPhanQuyen.Size = new Size(38, 15);
@@ -271,6 +282,7 @@
             // lblTenTaiKhoan
             // 
             lblTenTaiKhoan.AutoSize = true;
+            lblTenTaiKhoan.ForeColor = SystemColors.ControlLightLight;
             lblTenTaiKhoan.Location = new Point(1318, 21);
             lblTenTaiKhoan.Name = "lblTenTaiKhoan";
             lblTenTaiKhoan.Size = new Size(38, 15);
@@ -297,16 +309,6 @@
             label2.Size = new Size(265, 39);
             label2.TabIndex = 0;
             label2.Text = "Hello Manager!";
-            // 
-            // btnDangXuat
-            // 
-            btnDangXuat.Location = new Point(38, 744);
-            btnDangXuat.Name = "btnDangXuat";
-            btnDangXuat.Size = new Size(144, 40);
-            btnDangXuat.TabIndex = 7;
-            btnDangXuat.Text = "Đăng xuất";
-            btnDangXuat.UseVisualStyleBackColor = true;
-            btnDangXuat.Click += btnDangXuat_Click;
             // 
             // frm_TrangChu
             // 
