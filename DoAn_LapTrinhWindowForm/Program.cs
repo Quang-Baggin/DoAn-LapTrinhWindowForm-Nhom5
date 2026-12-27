@@ -20,6 +20,7 @@ namespace DoAn_LapTrinhWindowForm
                 db.Database.Migrate();
                 DataSeeder.Seed(db);
                 DataSeeder.CapNhatMonAn(db);
+                new DoAn_LapTrinhWindowForm.BLL.TaiKhoanBLL().ChuyenMatKhauSangHash();   // <-- tự động chuyển mật khẩu sang hash
             }
             catch (Exception ex)
             {

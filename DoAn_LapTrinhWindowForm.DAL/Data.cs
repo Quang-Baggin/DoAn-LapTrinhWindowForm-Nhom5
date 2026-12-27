@@ -107,16 +107,8 @@ namespace DoAn_LapTrinhWindowForm.DAL
 
                 // Số máy trên nút có thể khác ID trong database.
                 string tenThietBi = $"May tinh Gaming {i:00}";
-                int soTaiKhoan = i switch
-                {
-                    21 => 5, 22 => 6, 30 => 10, 33 => 11,
-                    34 => 12, 35 => 17, 38 => 19,
-                    23 => 1, 27 => 2, 28 => 3, 31 => 4,
-                    _ => i
-                };
-                string tenTaiKhoan = $"khach{soTaiKhoan:00}";
                 var thietBi = danhSachMay.First(tb => tb.TenThietBi == tenThietBi);
-                var taiKhoan = danhSachTaiKhoan.First(tk => tk.TenTaiKhoan == tenTaiKhoan);
+                var taiKhoan = danhSachTaiKhoan.First(tk => tk.PhanQuyen == "KhachHang");
 
                 phien.LicSu = maDemo;
                 phien.ThoiGianBatDau = batDau;
@@ -215,9 +207,8 @@ namespace DoAn_LapTrinhWindowForm.DAL
                 }
 
                 phien.LicSu = demo.MaDemo;
-                string tenTaiKhoan = $"khach{demo.SoTaiKhoan:00}";
                 phien.TaiKhoanId = context.TaiKhoans
-                    .First(tk => tk.TenTaiKhoan == tenTaiKhoan).Id;
+                    .First(tk => tk.PhanQuyen == "KhachHang").Id;
                 phien.ThietBiId = thietBi.Id;
                 phien.ThoiGianBatDau = demo.BatDau;
                 phien.ThoiGianKetThuc = demo.BatDau.AddHours(demo.SoGio);
@@ -227,7 +218,7 @@ namespace DoAn_LapTrinhWindowForm.DAL
             context.SaveChanges();
         }
 
-        
+
         public static void Seed(QLTiemNetDbContext context)
         {
             // Neu da co bat ky du lieu nao trong cac bang thi khong seed lai,
@@ -267,24 +258,18 @@ namespace DoAn_LapTrinhWindowForm.DAL
                 {
                     TenNhanVien = tenNhanViens[i],
                     SDT = $"090{1000000 + i:0000000}",
-                    ChucVu = i < 3 ? "Quan ly" : "Nhan vien",
+                    ChucVu = i < 2 ? "Quản lý" : new[] { "Thu ngân", "Phục vụ", "Kỹ thuật" }[i % 3],
                     DiaChi = $"So {i + 1}, Duong Mau, TP. Ho Chi Minh"
                 });
             }
 
-            // 2. TAI KHOAN - 20 ban ghi
-            var taiKhoans = new List<TaiKhoan>();
-            for (int i = 1; i <= 20; i++)
+            // 2. TAI KHOAN - 2 ban ghi (1 admin, 1 khach)
+            // Mat khau se duoc ma hoa khi goi TaiKhoanBLL.ChuyenMatKhauSangHash() o Program.cs
+            var taiKhoans = new List<TaiKhoan>
             {
-                taiKhoans.Add(new TaiKhoan
-                {
-                    TenTaiKhoan = $"khach{i:00}",
-                    MatKhau = "123456",
-                    PhanQuyen = i <= 2 ? "Admin" : "KhachHang",
-                    SoDu = 100000 + (i * 25000),
-                    TrangThai = true
-                });
-            }
+                new TaiKhoan { TenTaiKhoan = "admin", MatKhau = "123456", PhanQuyen = "Admin",    SoDu = 0,      TrangThai = true },
+                new TaiKhoan { TenTaiKhoan = "khach", MatKhau = "123456", PhanQuyen = "KhachHang", SoDu = 100000, TrangThai = true }
+            };
 
             // 3. THIET BI - 20 ban ghi
             var thietBis = new List<ThietBi>();
@@ -340,7 +325,7 @@ namespace DoAn_LapTrinhWindowForm.DAL
             {
                 phienXuLys.Add(new PhienXuLy
                 {
-                    TaiKhoanId = taiKhoans[i].Id,
+                    TaiKhoanId = taiKhoans[i % taiKhoans.Count].Id,
                     NhanVienId = nhanViens[i].Id,
                     SoTienNap = 50000 + (i % 5) * 50000
                 });
@@ -361,7 +346,7 @@ namespace DoAn_LapTrinhWindowForm.DAL
                     SoGioChoi = soGio,
                     ThoiGianBatDau = batDau,
                     ThoiGianKetThuc = batDau.AddHours(soGio),
-                    TaiKhoanId = taiKhoans[i].Id,
+                    TaiKhoanId = taiKhoans[i % taiKhoans.Count].Id,
                     ThietBiId = thietBis[i].Id
                 });
             }
@@ -411,8 +396,8 @@ namespace DoAn_LapTrinhWindowForm.DAL
             transaction.Commit();
             CapNhatPhienDemo(context);
         }
-     
-       public static void CapNhatMonAn(QLTiemNetDbContext context)
+
+        public static void CapNhatMonAn(QLTiemNetDbContext context)
         {
             string[] doUong =
             {

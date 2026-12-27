@@ -14,13 +14,13 @@ namespace DoAn_LapTrinhWindowForm
         {
             InitializeComponent();
 
-       
+
 
             CauHinhChucVu();
             CauHinhBang();
 
             // Gắn sự kiện (Designer chưa gắn nên không bị chạy 2 lần)
-           
+
         }
 
         private void frm_NhanVien_Load(object? sender, EventArgs e)
@@ -228,7 +228,8 @@ namespace DoAn_LapTrinhWindowForm
                 idDangChon = nv.Id;
                 txtTen.Text = nv.TenNhanVien;
                 txtSDT.Text = nv.SDT;
-                cbmChucVu.SelectedIndex = cbmChucVu.FindStringExact(nv.ChucVu);
+                // Chức vụ cũ không nằm trong danh sách thì để trống, người dùng chọn lại khi sửa
+                cbmChucVu.SelectedIndex = cbmChucVu.FindStringExact(nv.ChucVu ?? "");
                 txtDiaChi.Text = nv.DiaChi;
                 txtLuong.Text = (nv.LuongCoBan ?? 0).ToString("0");
             }
@@ -270,6 +271,6 @@ namespace DoAn_LapTrinhWindowForm
             }
         }
 
-       
+
     }
 }
