@@ -30,15 +30,17 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_TrangChu));
             pnlSidebar = new Panel();
+            label1 = new Label();
+            btnToggle = new Button();
             btnDangXuat = new Button();
+            flowMenu = new FlowLayoutPanel();
+            btnMain = new Button();
+            btnMap = new Button();
+            btnKH = new Button();
+            btnPhien = new Button();
+            btnFood = new Button();
             btnTK = new Button();
             btnBC = new Button();
-            btnFood = new Button();
-            btnPhien = new Button();
-            btnKH = new Button();
-            btnMap = new Button();
-            btnMain = new Button();
-            label1 = new Label();
             pnlRight = new Panel();
             pnlContent = new Panel();
             label5 = new Label();
@@ -53,6 +55,7 @@
             lblDate = new Label();
             label2 = new Label();
             pnlSidebar.SuspendLayout();
+            flowMenu.SuspendLayout();
             pnlRight.SuspendLayout();
             pnlContent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -64,111 +67,185 @@
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.FromArgb(23, 32, 51);
-            pnlSidebar.Controls.Add(btnDangXuat);
-            pnlSidebar.Controls.Add(btnTK);
-            pnlSidebar.Controls.Add(btnBC);
-            pnlSidebar.Controls.Add(btnFood);
-            pnlSidebar.Controls.Add(btnPhien);
-            pnlSidebar.Controls.Add(btnKH);
-            pnlSidebar.Controls.Add(btnMap);
-            pnlSidebar.Controls.Add(btnMain);
             pnlSidebar.Controls.Add(label1);
+            pnlSidebar.Controls.Add(btnToggle);
+            pnlSidebar.Controls.Add(btnDangXuat);
+            pnlSidebar.Controls.Add(flowMenu);
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.Size = new Size(230, 908);
             pnlSidebar.TabIndex = 0;
             // 
+            // label1
+            // 
+            label1.Dock = DockStyle.Top;
+            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.ControlLightLight;
+            label1.Location = new Point(0, 40);
+            label1.Name = "label1";
+            label1.Size = new Size(230, 60);
+            label1.TabIndex = 0;
+            label1.Text = "NET MANAGER";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // btnToggle
+            // 
+            btnToggle.BackColor = Color.FromArgb(35, 48, 74);
+            btnToggle.Dock = DockStyle.Top;
+            btnToggle.FlatAppearance.BorderSize = 0;
+            btnToggle.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnToggle.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnToggle.FlatStyle = FlatStyle.Flat;
+            btnToggle.ForeColor = SystemColors.ButtonHighlight;
+            btnToggle.Location = new Point(0, 0);
+            btnToggle.Name = "btnToggle";
+            btnToggle.Size = new Size(230, 40);
+            btnToggle.TabIndex = 7;
+            btnToggle.Text = "☰  Thu gọn";
+            btnToggle.UseVisualStyleBackColor = false;
+            btnToggle.Click += btnToggle_Click;
+            // 
             // btnDangXuat
             // 
-            btnDangXuat.Location = new Point(38, 744);
+            btnDangXuat.Dock = DockStyle.Bottom;
+            btnDangXuat.Location = new Point(0, 868);
             btnDangXuat.Name = "btnDangXuat";
-            btnDangXuat.Size = new Size(144, 40);
+            btnDangXuat.Size = new Size(230, 40);
             btnDangXuat.TabIndex = 7;
             btnDangXuat.Text = "Đăng xuất";
             btnDangXuat.UseVisualStyleBackColor = true;
             btnDangXuat.Click += btnDangXuat_Click;
             // 
+            // flowMenu
+            // 
+            flowMenu.AutoScroll = true;
+            flowMenu.Controls.Add(btnMain);
+            flowMenu.Controls.Add(btnMap);
+            flowMenu.Controls.Add(btnKH);
+            flowMenu.Controls.Add(btnPhien);
+            flowMenu.Controls.Add(btnFood);
+            flowMenu.Controls.Add(btnTK);
+            flowMenu.Controls.Add(btnBC);
+            flowMenu.FlowDirection = FlowDirection.TopDown;
+            flowMenu.Location = new Point(0, 91);
+            flowMenu.Name = "flowMenu";
+            flowMenu.Padding = new Padding(15, 10, 0, 0);
+            flowMenu.Size = new Size(230, 908);
+            flowMenu.TabIndex = 8;
+            flowMenu.WrapContents = false;
+            // 
+            // btnMain
+            // 
+            btnMain.BackColor = Color.FromArgb(35, 48, 74);
+            btnMain.FlatAppearance.BorderSize = 0;
+            btnMain.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnMain.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnMain.FlatStyle = FlatStyle.Flat;
+            btnMain.ForeColor = SystemColors.ButtonHighlight;
+            btnMain.Location = new Point(18, 13);
+            btnMain.Name = "btnMain";
+            btnMain.Size = new Size(200, 40);
+            btnMain.TabIndex = 1;
+            btnMain.Text = "Trang Chủ";
+            btnMain.UseVisualStyleBackColor = false;
+            btnMain.Click += btnMain_Click;
+            // 
+            // btnMap
+            // 
+            btnMap.BackColor = Color.FromArgb(35, 48, 74);
+            btnMap.FlatAppearance.BorderSize = 0;
+            btnMap.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnMap.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnMap.FlatStyle = FlatStyle.Flat;
+            btnMap.ForeColor = SystemColors.ButtonHighlight;
+            btnMap.Location = new Point(18, 59);
+            btnMap.Name = "btnMap";
+            btnMap.Size = new Size(200, 40);
+            btnMap.TabIndex = 2;
+            btnMap.Text = "Sơ đồ máy";
+            btnMap.UseVisualStyleBackColor = false;
+            btnMap.Click += btnMap_Click;
+            // 
+            // btnKH
+            // 
+            btnKH.BackColor = Color.FromArgb(35, 48, 74);
+            btnKH.FlatAppearance.BorderSize = 0;
+            btnKH.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnKH.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnKH.FlatStyle = FlatStyle.Flat;
+            btnKH.ForeColor = SystemColors.ButtonHighlight;
+            btnKH.Location = new Point(18, 105);
+            btnKH.Name = "btnKH";
+            btnKH.Size = new Size(200, 40);
+            btnKH.TabIndex = 2;
+            btnKH.Text = "Quản lý nhân viên";
+            btnKH.UseVisualStyleBackColor = false;
+            btnKH.Click += btnKH_Click;
+            // 
+            // btnPhien
+            // 
+            btnPhien.BackColor = Color.FromArgb(35, 48, 74);
+            btnPhien.FlatAppearance.BorderSize = 0;
+            btnPhien.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnPhien.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnPhien.FlatStyle = FlatStyle.Flat;
+            btnPhien.ForeColor = SystemColors.ButtonHighlight;
+            btnPhien.Location = new Point(18, 151);
+            btnPhien.Name = "btnPhien";
+            btnPhien.Size = new Size(200, 40);
+            btnPhien.TabIndex = 3;
+            btnPhien.Text = "Quản lý phiên chơi";
+            btnPhien.UseVisualStyleBackColor = false;
+            btnPhien.Click += btnPhien_Click;
+            // 
+            // btnFood
+            // 
+            btnFood.BackColor = Color.FromArgb(35, 48, 74);
+            btnFood.FlatAppearance.BorderSize = 0;
+            btnFood.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnFood.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnFood.FlatStyle = FlatStyle.Flat;
+            btnFood.ForeColor = SystemColors.ButtonHighlight;
+            btnFood.Location = new Point(18, 197);
+            btnFood.Name = "btnFood";
+            btnFood.Size = new Size(200, 40);
+            btnFood.TabIndex = 4;
+            btnFood.Text = "Quản lý đồ ăn";
+            btnFood.UseVisualStyleBackColor = false;
+            btnFood.Click += btnFood_Click;
+            // 
             // btnTK
             // 
-            btnTK.Location = new Point(38, 564);
+            btnTK.BackColor = Color.FromArgb(35, 48, 74);
+            btnTK.FlatAppearance.BorderSize = 0;
+            btnTK.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnTK.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnTK.FlatStyle = FlatStyle.Flat;
+            btnTK.ForeColor = SystemColors.ButtonHighlight;
+            btnTK.Location = new Point(18, 243);
             btnTK.Name = "btnTK";
-            btnTK.Size = new Size(144, 40);
+            btnTK.Size = new Size(200, 40);
             btnTK.TabIndex = 6;
             btnTK.Text = "Quản lý tài khoản";
-            btnTK.UseVisualStyleBackColor = true;
+            btnTK.UseVisualStyleBackColor = false;
             btnTK.Click += btnTK_Click;
             // 
             // btnBC
             // 
-            btnBC.Location = new Point(38, 663);
+            btnBC.BackColor = Color.FromArgb(35, 48, 74);
+            btnBC.FlatAppearance.BorderSize = 0;
+            btnBC.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnBC.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnBC.FlatStyle = FlatStyle.Flat;
+            btnBC.ForeColor = SystemColors.ButtonHighlight;
+            btnBC.Location = new Point(18, 289);
             btnBC.Name = "btnBC";
-            btnBC.Size = new Size(144, 40);
+            btnBC.Size = new Size(200, 40);
             btnBC.TabIndex = 5;
             btnBC.Text = "Báo cáo và thống kê";
-            btnBC.UseVisualStyleBackColor = true;
+            btnBC.UseVisualStyleBackColor = false;
             btnBC.Click += btnBC_Click;
-            // 
-            // btnFood
-            // 
-            btnFood.Location = new Point(38, 476);
-            btnFood.Name = "btnFood";
-            btnFood.Size = new Size(144, 40);
-            btnFood.TabIndex = 4;
-            btnFood.Text = "Quản lý đồ ăn";
-            btnFood.UseVisualStyleBackColor = true;
-            btnFood.Click += btnFood_Click;
-            // 
-            // btnPhien
-            // 
-            btnPhien.Location = new Point(38, 386);
-            btnPhien.Name = "btnPhien";
-            btnPhien.Size = new Size(144, 40);
-            btnPhien.TabIndex = 3;
-            btnPhien.Text = "Quản lý phiên chơi";
-            btnPhien.UseVisualStyleBackColor = true;
-            btnPhien.Click += btnPhien_Click;
-            // 
-            // btnKH
-            // 
-            btnKH.Location = new Point(38, 284);
-            btnKH.Name = "btnKH";
-            btnKH.Size = new Size(144, 40);
-            btnKH.TabIndex = 2;
-            btnKH.Text = "Quản lý nhân viên";
-            btnKH.UseVisualStyleBackColor = true;
-            btnKH.Click += btnKH_Click;
-            // 
-            // btnMap
-            // 
-            btnMap.Location = new Point(38, 186);
-            btnMap.Name = "btnMap";
-            btnMap.Size = new Size(144, 40);
-            btnMap.TabIndex = 2;
-            btnMap.Text = "Sơ đồ máy";
-            btnMap.UseVisualStyleBackColor = true;
-            btnMap.Click += btnMap_Click;
-            // 
-            // btnMain
-            // 
-            btnMain.Location = new Point(38, 92);
-            btnMain.Name = "btnMain";
-            btnMain.Size = new Size(144, 40);
-            btnMain.TabIndex = 1;
-            btnMain.Text = "Trang Chủ";
-            btnMain.UseVisualStyleBackColor = true;
-            btnMain.Click += btnMain_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = SystemColors.ControlLightLight;
-            label1.Location = new Point(26, 21);
-            label1.Name = "label1";
-            label1.Size = new Size(166, 30);
-            label1.TabIndex = 0;
-            label1.Text = "NET MANAGER";
             // 
             // pnlRight
             // 
@@ -325,7 +402,7 @@
             WindowState = FormWindowState.Maximized;
             Load += frm_TrangChu_Load;
             pnlSidebar.ResumeLayout(false);
-            pnlSidebar.PerformLayout();
+            flowMenu.ResumeLayout(false);
             pnlRight.ResumeLayout(false);
             pnlContent.ResumeLayout(false);
             pnlContent.PerformLayout();
@@ -361,6 +438,8 @@
         private Button btnTK;
         private Label lblTenTaiKhoan;
         private Label lblPhanQuyen;
+        private FlowLayoutPanel flowMenu;
         private Button btnDangXuat;
+        private Button btnToggle;
     }
 }

@@ -5,9 +5,14 @@ namespace DoAn_LapTrinhWindowForm
 {
     public partial class frm_TrangChu : Form
     {
+        private bool daThu = false;
+        private readonly Dictionary<Button, string> chuDay = new();
         public frm_TrangChu(TaiKhoan taiKhoan)
         {
             InitializeComponent();
+            foreach (Button b in flowMenu.Controls.OfType<Button>())
+                chuDay[b] = b.Text;           // nhớ chữ đầy đủ của từng nút
+            chuDay[btnDangXuat] = btnDangXuat.Text;
             TaiKhoanDangNhap = taiKhoan;
             lblDate.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy");
             PhanQuyenGiaoDien();
@@ -108,6 +113,24 @@ namespace DoAn_LapTrinhWindowForm
                 return;
 
             this.Close();
+        }
+
+        private void btnToggle_Click(object sender, EventArgs e)
+        {
+            daThu = !daThu;
+
+            pnlSidebar.Width = daThu ? 60 : 230;
+            label1.Visible = !daThu;
+            flowMenu.Padding = new Padding(daThu ? 8 : 15, 10, 0, 0);
+            btnToggle.Text = daThu ? "☰" : "☰  Thu gọn";
+
+            foreach (var cap in chuDay)
+            {
+                Button b = cap.Key;
+                string chuDayDu = cap.Value;
+                b.Text = daThu ? chuDayDu.Substring(0, 1) : chuDayDu;   // thu gọn thì chỉ giữ chữ cái đầu
+                if (b != btnDangXuat) b.Width = daThu ? 44 : 200;
+            }
         }
     }
 }
