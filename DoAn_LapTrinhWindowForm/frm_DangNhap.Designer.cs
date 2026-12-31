@@ -101,7 +101,7 @@
             btnDangNhap.Location = new Point(55, 136);
             btnDangNhap.Margin = new Padding(2);
             btnDangNhap.Name = "btnDangNhap";
-            btnDangNhap.Size = new Size(127, 20);
+            btnDangNhap.Size = new Size(127, 23);
             btnDangNhap.TabIndex = 7;
             btnDangNhap.Text = "Đăng nhập";
             btnDangNhap.UseVisualStyleBackColor = true;
