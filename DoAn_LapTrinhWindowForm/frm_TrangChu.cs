@@ -16,7 +16,7 @@ namespace DoAn_LapTrinhWindowForm
             TaiKhoanDangNhap = taiKhoan;
             lblDate.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy");
             PhanQuyenGiaoDien();
-
+            pnlSubQT.Visible = false;     // lúc đầu nhóm đóng
             lblTenTaiKhoan.Text = "Tài khoản: " + taiKhoan.TenTaiKhoan;
             lblPhanQuyen.Text = "Quyền: " + taiKhoan.PhanQuyen;
         }
@@ -85,7 +85,7 @@ namespace DoAn_LapTrinhWindowForm
             btnPhien.Visible = laAdmin;
             btnBC.Visible = laAdmin;
             btnTK.Visible = laAdmin;
-
+            btnNhomQT.Visible = laAdmin;
             btnMain.Visible = true;
             btnFood.Visible = true;
         }
@@ -94,7 +94,7 @@ namespace DoAn_LapTrinhWindowForm
         {
             MoFormCon(new frm_TaiKhoan());
         }
-
+   
         private void frm_TrangChu_Load(object sender, EventArgs e)
         {
 
@@ -117,6 +117,7 @@ namespace DoAn_LapTrinhWindowForm
 
         private void btnToggle_Click(object sender, EventArgs e)
         {
+            if (daThu) pnlSubQT.Visible = false;
             daThu = !daThu;
 
             pnlSidebar.Width = daThu ? 60 : 230;
@@ -131,6 +132,18 @@ namespace DoAn_LapTrinhWindowForm
                 b.Text = daThu ? chuDayDu.Substring(0, 1) : chuDayDu;   // thu gọn thì chỉ giữ chữ cái đầu
                 if (b != btnDangXuat) b.Width = daThu ? 44 : 200;
             }
+        }
+        private void CapNhatMuiTen()
+        {
+            if (daThu) return;
+            btnNhomQT.Text = (pnlSubQT.Visible ? "▼  " : "▶  ") + "Quản trị";
+            chuDay[btnNhomQT] = btnNhomQT.Text;   // để lần mở rộng sau khôi phục đúng chữ
+        }
+        private void btnNhomQT_Click(object sender, EventArgs e)
+        {
+            if (daThu) btnToggle_Click(sender, e);   // đang thu gọn thì mở sidebar ra trước
+            pnlSubQT.Visible = !pnlSubQT.Visible;
+            CapNhatMuiTen();
         }
     }
 }

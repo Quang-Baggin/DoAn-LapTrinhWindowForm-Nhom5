@@ -36,11 +36,13 @@
             flowMenu = new FlowLayoutPanel();
             btnMain = new Button();
             btnMap = new Button();
-            btnKH = new Button();
             btnPhien = new Button();
             btnFood = new Button();
-            btnTK = new Button();
             btnBC = new Button();
+            btnNhomQT = new Button();
+            pnlSubQT = new FlowLayoutPanel();
+            btnKH = new Button();
+            btnTK = new Button();
             pnlRight = new Panel();
             pnlContent = new Panel();
             label5 = new Label();
@@ -56,6 +58,7 @@
             label2 = new Label();
             pnlSidebar.SuspendLayout();
             flowMenu.SuspendLayout();
+            pnlSubQT.SuspendLayout();
             pnlRight.SuspendLayout();
             pnlContent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -108,13 +111,19 @@
             // 
             // btnDangXuat
             // 
+            btnDangXuat.BackColor = Color.FromArgb(30, 41, 64);
             btnDangXuat.Dock = DockStyle.Bottom;
+            btnDangXuat.FlatAppearance.BorderSize = 0;
+            btnDangXuat.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnDangXuat.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnDangXuat.FlatStyle = FlatStyle.Flat;
+            btnDangXuat.ForeColor = SystemColors.ControlLightLight;
             btnDangXuat.Location = new Point(0, 868);
             btnDangXuat.Name = "btnDangXuat";
             btnDangXuat.Size = new Size(230, 40);
             btnDangXuat.TabIndex = 7;
             btnDangXuat.Text = "Đăng xuất";
-            btnDangXuat.UseVisualStyleBackColor = true;
+            btnDangXuat.UseVisualStyleBackColor = false;
             btnDangXuat.Click += btnDangXuat_Click;
             // 
             // flowMenu
@@ -122,13 +131,13 @@
             flowMenu.AutoScroll = true;
             flowMenu.Controls.Add(btnMain);
             flowMenu.Controls.Add(btnMap);
-            flowMenu.Controls.Add(btnKH);
             flowMenu.Controls.Add(btnPhien);
             flowMenu.Controls.Add(btnFood);
-            flowMenu.Controls.Add(btnTK);
             flowMenu.Controls.Add(btnBC);
+            flowMenu.Controls.Add(btnNhomQT);
+            flowMenu.Controls.Add(pnlSubQT);
             flowMenu.FlowDirection = FlowDirection.TopDown;
-            flowMenu.Location = new Point(0, 91);
+            flowMenu.Location = new Point(0, 94);
             flowMenu.Name = "flowMenu";
             flowMenu.Padding = new Padding(15, 10, 0, 0);
             flowMenu.Size = new Size(230, 908);
@@ -167,22 +176,6 @@
             btnMap.UseVisualStyleBackColor = false;
             btnMap.Click += btnMap_Click;
             // 
-            // btnKH
-            // 
-            btnKH.BackColor = Color.FromArgb(35, 48, 74);
-            btnKH.FlatAppearance.BorderSize = 0;
-            btnKH.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
-            btnKH.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
-            btnKH.FlatStyle = FlatStyle.Flat;
-            btnKH.ForeColor = SystemColors.ButtonHighlight;
-            btnKH.Location = new Point(18, 105);
-            btnKH.Name = "btnKH";
-            btnKH.Size = new Size(200, 40);
-            btnKH.TabIndex = 2;
-            btnKH.Text = "Quản lý nhân viên";
-            btnKH.UseVisualStyleBackColor = false;
-            btnKH.Click += btnKH_Click;
-            // 
             // btnPhien
             // 
             btnPhien.BackColor = Color.FromArgb(35, 48, 74);
@@ -191,7 +184,7 @@
             btnPhien.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
             btnPhien.FlatStyle = FlatStyle.Flat;
             btnPhien.ForeColor = SystemColors.ButtonHighlight;
-            btnPhien.Location = new Point(18, 151);
+            btnPhien.Location = new Point(18, 105);
             btnPhien.Name = "btnPhien";
             btnPhien.Size = new Size(200, 40);
             btnPhien.TabIndex = 3;
@@ -207,29 +200,13 @@
             btnFood.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
             btnFood.FlatStyle = FlatStyle.Flat;
             btnFood.ForeColor = SystemColors.ButtonHighlight;
-            btnFood.Location = new Point(18, 197);
+            btnFood.Location = new Point(18, 151);
             btnFood.Name = "btnFood";
             btnFood.Size = new Size(200, 40);
             btnFood.TabIndex = 4;
             btnFood.Text = "Quản lý đồ ăn";
             btnFood.UseVisualStyleBackColor = false;
             btnFood.Click += btnFood_Click;
-            // 
-            // btnTK
-            // 
-            btnTK.BackColor = Color.FromArgb(35, 48, 74);
-            btnTK.FlatAppearance.BorderSize = 0;
-            btnTK.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
-            btnTK.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
-            btnTK.FlatStyle = FlatStyle.Flat;
-            btnTK.ForeColor = SystemColors.ButtonHighlight;
-            btnTK.Location = new Point(18, 243);
-            btnTK.Name = "btnTK";
-            btnTK.Size = new Size(200, 40);
-            btnTK.TabIndex = 6;
-            btnTK.Text = "Quản lý tài khoản";
-            btnTK.UseVisualStyleBackColor = false;
-            btnTK.Click += btnTK_Click;
             // 
             // btnBC
             // 
@@ -239,13 +216,72 @@
             btnBC.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
             btnBC.FlatStyle = FlatStyle.Flat;
             btnBC.ForeColor = SystemColors.ButtonHighlight;
-            btnBC.Location = new Point(18, 289);
+            btnBC.Location = new Point(18, 197);
             btnBC.Name = "btnBC";
             btnBC.Size = new Size(200, 40);
             btnBC.TabIndex = 5;
             btnBC.Text = "Báo cáo và thống kê";
             btnBC.UseVisualStyleBackColor = false;
             btnBC.Click += btnBC_Click;
+            // 
+            // btnNhomQT
+            // 
+            btnNhomQT.BackColor = Color.FromArgb(30, 41, 64);
+            btnNhomQT.FlatAppearance.BorderSize = 0;
+            btnNhomQT.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnNhomQT.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnNhomQT.FlatStyle = FlatStyle.Flat;
+            btnNhomQT.ForeColor = SystemColors.ControlLightLight;
+            btnNhomQT.Location = new Point(18, 243);
+            btnNhomQT.Name = "btnNhomQT";
+            btnNhomQT.Size = new Size(200, 40);
+            btnNhomQT.TabIndex = 7;
+            btnNhomQT.Text = "▶  Quản trị";
+            btnNhomQT.UseVisualStyleBackColor = false;
+            btnNhomQT.Click += btnNhomQT_Click;
+            // 
+            // pnlSubQT
+            // 
+            pnlSubQT.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            pnlSubQT.Controls.Add(btnKH);
+            pnlSubQT.Controls.Add(btnTK);
+            pnlSubQT.FlowDirection = FlowDirection.TopDown;
+            pnlSubQT.Location = new Point(18, 289);
+            pnlSubQT.Name = "pnlSubQT";
+            pnlSubQT.Size = new Size(200, 100);
+            pnlSubQT.TabIndex = 8;
+            // 
+            // btnKH
+            // 
+            btnKH.BackColor = Color.FromArgb(35, 48, 74);
+            btnKH.FlatAppearance.BorderSize = 0;
+            btnKH.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnKH.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnKH.FlatStyle = FlatStyle.Flat;
+            btnKH.ForeColor = SystemColors.ButtonHighlight;
+            btnKH.Location = new Point(3, 3);
+            btnKH.Name = "btnKH";
+            btnKH.Size = new Size(176, 36);
+            btnKH.TabIndex = 2;
+            btnKH.Text = "Quản lý nhân viên";
+            btnKH.UseVisualStyleBackColor = false;
+            btnKH.Click += btnKH_Click;
+            // 
+            // btnTK
+            // 
+            btnTK.BackColor = Color.FromArgb(35, 48, 74);
+            btnTK.FlatAppearance.BorderSize = 0;
+            btnTK.FlatAppearance.MouseDownBackColor = Color.FromArgb(60, 85, 125);
+            btnTK.FlatAppearance.MouseOverBackColor = Color.FromArgb(47, 67, 97);
+            btnTK.FlatStyle = FlatStyle.Flat;
+            btnTK.ForeColor = SystemColors.ButtonHighlight;
+            btnTK.Location = new Point(3, 45);
+            btnTK.Name = "btnTK";
+            btnTK.Size = new Size(176, 36);
+            btnTK.TabIndex = 6;
+            btnTK.Text = "Quản lý tài khoản";
+            btnTK.UseVisualStyleBackColor = false;
+            btnTK.Click += btnTK_Click;
             // 
             // pnlRight
             // 
@@ -403,6 +439,7 @@
             Load += frm_TrangChu_Load;
             pnlSidebar.ResumeLayout(false);
             flowMenu.ResumeLayout(false);
+            pnlSubQT.ResumeLayout(false);
             pnlRight.ResumeLayout(false);
             pnlContent.ResumeLayout(false);
             pnlContent.PerformLayout();
@@ -441,5 +478,7 @@
         private FlowLayoutPanel flowMenu;
         private Button btnDangXuat;
         private Button btnToggle;
+        private Button btnNhomQT;
+        private FlowLayoutPanel pnlSubQT;
     }
 }
